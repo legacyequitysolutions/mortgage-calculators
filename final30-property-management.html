@@ -191,6 +191,15 @@ footer a{color:#9aa5b8;text-decoration:none;display:block;padding:4px 0}
 </style>
 
 <style>
+/* PM header: keep all six nav links on one line at tablet widths (901-1200px) — shift nav left toward the logo, tighten spacing, phone hides in this range only */
+@media(min-width:901px) and (max-width:1200px){
+ .hbar{gap:8px !important;padding:18px 16px !important}
+ nav.main{gap:6px !important}
+ nav.main a{padding:8px 3px !important;letter-spacing:.12em !important}
+ .hright a[href^="tel:"]{display:none}
+}
+</style>
+<style>
 :root{--silver-soft:#edf1f3;--pewter:#5a6480;--gray:#4a5568;--black:#10182e}
 .tight{padding:64px 0}
 .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
