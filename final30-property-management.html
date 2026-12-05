@@ -200,6 +200,12 @@ footer a{color:#9aa5b8;text-decoration:none;display:block;padding:4px 0}
 }
 </style>
 <style>
+/* PM hero on phones: the wrapped header grows taller (nav drops to 2-3 lines), so the "Legacy Property Solutions" eyebrow sat right under the About link — push the whole hero text block down on mobile so it clears the header */
+@media(max-width:900px){
+ .hero{padding-top:260px !important}
+}
+</style>
+<style>
 :root{--silver-soft:#edf1f3;--pewter:#5a6480;--gray:#4a5568;--black:#10182e}
 .tight{padding:64px 0}
 .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
