@@ -172,7 +172,11 @@ footer a{color:#9aa5b8;text-decoration:none;display:block;padding:4px 0}
 .hbar nav.main{flex:1 1 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px}
 @media(max-width:900px){.hbar nav.main{display:flex;order:3;width:100%;justify-content:center;gap:8px 18px}}
 </style><style>
-.pcard ul li{text-align:center;padding-left:0}
+/* Founder credentials box: center name, title, and every credential line */
+.pcard{align-items:center !important;text-align:center !important}
+.pcard h3,.pcard .role,.pcard ul,.pcard ul li{width:100%;text-align:center !important}
+.pcard ul{margin:0;padding:0}
+.pcard ul li{padding-left:0}
 .pcard ul li:before{position:static;display:inline-block;margin-right:9px;vertical-align:2px}
 </style><style>
 .hasdrop{position:relative;display:inline-block}
