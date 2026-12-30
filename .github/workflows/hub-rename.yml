@@ -1,0 +1,20 @@
+name: hub-rename
+on:
+  push:
+    branches: [hub-live]
+    paths: ['.github/workflows/hub-rename.yml']
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: hub-live
+      - run: |
+          git mv hub/legacy-solutions-hub.html hub/index.html
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -m "Rename hub file"
+          git push origin HEAD:hub-live
