@@ -288,7 +288,7 @@ footer{padding-top:44px!important}
   <button type="button" onclick="openSave('Save Search','Metro Detroit home search')">Save Search ♥</button>
   <button type="button" onclick="openLead('Schedule a Tour','a home from search')">Schedule a Tour</button>
  </div>
- <div id="idx-agree-guide" style="display:flex;align-items:center;gap:10px;background:#001C86;color:#fff;border-radius:10px;padding:12px 16px;margin:0 0 10px;font-weight:700"><span style="font-size:26px;line-height:1">⬇</span><span>First time searching? Check the box to agree below, then click Continue — the homes will open right here.</span></div><div id="idx-frame-wrap" style="overflow:hidden;border-radius:12px"><iframe id="idx-live-real-estate" title="Legacy Solutions Realty live home search" src="https://matrix.realcomponline.com/Matrix/public/IDX.aspx?idx=9b8b12c6" width="100%" height="900" loading="lazy" frameborder="0" style="display:block;width:100%;height:420px;min-height:680px;border:1px solid #d8dde8;border-radius:12px"></iframe></div>
+ <div id="idx-agree-guide" style="display:flex;align-items:center;gap:10px;background:#001C86;color:#fff;border-radius:10px;padding:12px 16px;margin:0 0 10px;font-weight:700"><span style="font-size:26px;line-height:1">⬇</span><span>First time searching? Check the agreement box in the white search area below — the search fields open right here. Scroll inside the frame to see every field.</span></div><div id="idx-frame-wrap" style="overflow:hidden;border-radius:12px"><iframe id="idx-live-real-estate" title="Legacy Solutions Realty live home search" src="https://matrix.realcomponline.com/Matrix/public/IDX.aspx?idx=9b8b12c6" width="100%" height="900" loading="lazy" frameborder="0" style="display:block;width:100%;height:420px;min-height:680px;border:1px solid #d8dde8;border-radius:12px"></iframe></div>
  <div style="text-align:center;margin:10px 0 0"><button type="button" onclick="var f=document.getElementById('idx-live-real-estate');f.style.height='min(900px,120vh)'" style="background:#001C86;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer">Expand Search ↓</button></div><p style="color:#001C86;font-size:12px;text-align:center;margin:10px 0 0">Internet Data Exchange search provided by Legacy Solutions Realty. Information is deemed reliable but not guaranteed; verify independently.</p>
 </div>
 <div class="legacy-modal" id="homeModal" role="dialog" aria-modal="true"><div class="legacy-box wide" id="homeBox" onscroll="checkDetailEnd(this)"><button class="legacy-x" onclick="closeModal('homeModal')" aria-label="Close">×</button><div id="homeDetail"></div></div></div>
@@ -641,7 +641,7 @@ body.legacy-cookie-visible #legacyChatPrompt,body.legacy-cookie-visible #legacyC
  <br><button type="button" onclick="dismissLegacyPrompt();toggleLegacyChat(true)">Start chat</button>
 </div>
 <div id="legacyChatPanel" role="dialog" aria-modal="false" aria-label="Chat with Legacy Solutions">
- <div class="lc-head"><strong>Chat with Legacy</strong><p>Legacy Solutions Realty · Legacy Equity Solutions, Powered by NEXA Lending</p></div>
+ <div class="lc-head"><button type="button" class="lc-close" aria-label="Close chat" onclick="toggleLegacyChat(false)">&times;</button><strong>Chat with Legacy</strong><p>Legacy Solutions Realty · Legacy Equity Solutions, Powered by NEXA Lending</p></div>
  <div class="lc-body">
   <div class="lc-msg">Welcome to Legacy Solutions. I’m an automated assistant — not a licensed agent — here to help you get started and connect you with Nina Henderson-Myers’ team. What brings you in today?</div>
   <div class="lc-opts" id="lcOpts">
@@ -805,15 +805,15 @@ else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
   var w=document.getElementById('idx-frame-wrap'),f=document.getElementById('idx-live-real-estate');
   if(!w||!f)return;
   if(window.innerWidth>900){f.style.transform='';f.style.width='';f.style.minWidth='';f.style.height='';w.style.height='';w.style.overflowX='';return}
-  w.style.overflowX='auto';w.style.height='980px';
-  f.style.transform='none';f.style.width='640px';f.style.minWidth='640px';f.style.height='980px';
+  w.style.overflowX='hidden';w.style.height='auto';
+  f.style.transform='none';f.style.width='100%';f.style.minWidth='0';f.style.height='1100px';
  }
  var origSetIdx=window.setIdx;
  if(typeof origSetIdx==='function'){window.setIdx=function(code,btn){origSetIdx(code,btn);setTimeout(fit,50);};}
  window.addEventListener('resize',fit);window.addEventListener('load',fit);
  setTimeout(fit,650);setTimeout(fit,1300);
  var g=document.getElementById('idx-agree-guide');
- if(g&&window.innerWidth<=900&&g.textContent.indexOf('swipe sideways')<0){g.querySelector('span:last-child').textContent+=' On phones, swipe sideways inside the search frame to see all fields.';}
+ if(g&&window.innerWidth<=900&&g.textContent.indexOf('swipe sideways')<0){g.querySelector('span:last-child').textContent+='';}
 })();
 </script>
 <style id="legacy-phone-final-1024">
@@ -869,14 +869,61 @@ else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
   var w=document.getElementById('idx-frame-wrap'),f=document.getElementById('idx-live-real-estate');
   if(!w||!f)return;
   if(window.innerWidth>1024){f.style.removeProperty('transform');return}
-  w.style.setProperty('overflow-x','auto','important');w.style.setProperty('height','980px','important');
-  f.style.setProperty('transform','none','important');f.style.setProperty('width','640px','important');
-  f.style.setProperty('min-width','640px','important');f.style.setProperty('height','980px','important');
+  w.style.setProperty('overflow-x','hidden','important');w.style.setProperty('height','auto','important');
+  f.style.setProperty('transform','none','important');f.style.setProperty('width','100%','important');
+  f.style.setProperty('min-width','0','important');f.style.setProperty('height','1100px','important');
  }
  var origSetIdx=window.setIdx;
  if(typeof origSetIdx==='function'&&!origSetIdx.__legacyWrapped){var wrapped=function(code,btn){origSetIdx(code,btn);setTimeout(fit,50);};wrapped.__legacyWrapped=true;window.setIdx=wrapped;}
  window.addEventListener('resize',fit);window.addEventListener('load',fit);
  setTimeout(fit,100);setTimeout(fit,700);setTimeout(fit,1500);
+})();
+</script>
+
+<style id="legacy-phone-defects-final">
+@media(max-width:1024px){
+ /* Nav compact */
+ body .hbar{padding:7px 12px 6px!important;row-gap:4px!important}
+ body .brand .tile{padding:2px 5px!important}
+ body .brand .tile img{height:36px!important;max-width:108px!important}
+ body .consult{padding:6px 8px!important;font-size:9.5px!important}
+ body .hright{gap:7px!important}
+ body .hbar nav.main{padding-top:5px!important;gap:2px 11px!important}
+ body .hbar nav.main a{font-size:10px!important;padding:3px 1px!important;letter-spacing:.04em!important}
+ /* Hero: video band fills frame (crop to scene, no blurred bands), tighter bottom */
+ body .hero{padding:272px 0 44px!important}
+ body .hero .herobg{height:248px!important;width:100%!important;object-fit:cover!important;object-position:center 50%!important}
+ body .hero .hshade{height:248px!important;background:linear-gradient(180deg,rgba(7,17,34,.05) 62%,rgba(13,24,48,.55) 92%,#0d1830 100%)!important}
+ body .serving{bottom:14px!important;right:16px!important}
+ body section.featlist{padding-top:16px!important}
+ /* IDX full width, readable, no clipping */
+ body #idx-frame-wrap{overflow:hidden!important;height:auto!important;width:100%!important;max-width:100%!important;background:#fff!important;border-radius:12px!important}
+ body #idx-live-real-estate{width:100%!important;min-width:0!important;max-width:100%!important;height:1100px!important;min-height:900px!important;transform:none!important;display:block!important;border:0!important}
+ body #idx-agree-guide{font-size:14px;line-height:1.45}
+ /* Chat smaller + panel fits phone, close + Send visible */
+ body #legacyChatBtn{width:48px!important;height:48px!important;right:8px!important;bottom:8px!important;border-width:2px!important}
+ body #legacyChatBtn .lc-icon{font-size:16px!important}
+ body #legacyChatBtn .lc-label{font-size:7.5px!important}
+ body #legacyChatPanel{right:8px!important;left:8px!important;bottom:62px!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 76px)!important;display:none;flex-direction:column;overflow:hidden!important}
+ body #legacyChatPanel .lc-head{position:relative;padding:12px 52px 12px 14px;flex:none}
+ body #legacyChatPanel .lc-close{position:absolute;right:8px;top:8px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+ body #legacyChatPanel .lc-body{overflow-y:auto;padding:12px 14px 14px;-webkit-overflow-scrolling:touch}
+ body #legacyChatPanel .lc-send{position:sticky;bottom:0;z-index:2;box-shadow:0 -6px 16px rgba(255,255,255,.9)}
+ body.legacy-cookie-visible #legacyChatBtn{bottom:calc(var(--legacy-cookie-h,170px) + 8px)!important}
+ body.legacy-cookie-visible #legacyChatPanel{bottom:calc(var(--legacy-cookie-h,170px) + 62px)!important;max-height:calc(100dvh - var(--legacy-cookie-h,170px) - 76px)!important}
+}
+</style>
+<script>
+(function(){
+ var p=document.getElementById('legacyChatPanel');
+ var orig=window.toggleLegacyChat;
+ if(p&&typeof orig==='function'){window.toggleLegacyChat=function(open){orig(open);if(window.innerWidth<=1024)p.style.display=(p.style.display==='block')?'flex':p.style.display;};}
+ function idxFit(){if(window.innerWidth>1024)return;var w=document.getElementById('idx-frame-wrap'),f=document.getElementById('idx-live-real-estate');if(!w||!f)return;
+  w.style.setProperty('overflow-x','hidden','important');w.style.setProperty('height','auto','important');
+  f.style.setProperty('width','100%','important');f.style.setProperty('min-width','0','important');
+  f.style.setProperty('height','1100px','important');f.style.setProperty('transform','none','important');}
+ window.addEventListener('resize',idxFit);window.addEventListener('load',idxFit);
+ setTimeout(idxFit,200);setTimeout(idxFit,900);setTimeout(idxFit,1800);
 })();
 </script>
 </body></html>
