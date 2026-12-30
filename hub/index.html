@@ -667,13 +667,18 @@ body.locked .cover-page{display:block;min-height:100vh;background-color:#000B3D;
 .login-card p{color:var(--muted);margin:8px 0 0}
 .login-card form{display:grid;gap:14px;margin-top:20px}
 .login-card .btn{width:100%}
-.login-card.cover-comp{background:#001C86!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)}
-.login-card.cover-comp .eyebrow,.login-card.cover-comp h2,.login-card.cover-comp p,.login-card.cover-comp .meta{color:#fff!important}
-.login-card.cover-comp .table-wrap{background:transparent!important}
-.login-card.cover-comp table{background:transparent!important;color:#fff!important}
-.login-card.cover-comp tr{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
-.login-card.cover-comp th,.login-card.cover-comp td{background:transparent!important;color:#fff!important;border-bottom-color:rgba(255,255,255,.35)!important}
-.login-card.cover-comp td b,.login-card.cover-comp td span,.login-card.cover-comp td .meta{color:#fff!important}
+.login-card.cover-comp{background:#fff!important;color:#001C86!important;border:1px solid #C9D2E8;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.login-card.cover-comp .eyebrow{color:#5A6478!important;letter-spacing:.18em}
+.login-card.cover-comp h2{color:#001C86!important}
+.login-card.cover-comp p,.login-card.cover-comp .meta{color:#525968!important}
+.login-card.cover-comp .table-wrap{background:#fff!important}
+.login-card.cover-comp table{background:#fff!important;color:#001C86!important;border-collapse:collapse}
+.login-card.cover-comp tr{background:#fff!important;border-color:#D8DEEC!important;color:#001C86!important}
+.login-card.cover-comp tr:nth-child(even){background:#F4F6FB!important}
+.login-card.cover-comp th,.login-card.cover-comp td{background:transparent!important;color:#001C86!important;border-bottom:1px solid #D8DEEC!important;padding:13px 10px;vertical-align:top}
+.login-card.cover-comp td b{color:#001C86!important}
+.login-card.cover-comp td.num{text-align:right;white-space:nowrap;font-weight:700}
+.login-card.cover-comp td span,.login-card.cover-comp td .meta{color:#525968!important}
 .login-error{display:none;background:#FBE9E9;color:#8A1F1F;border:1px solid #EFC3C3;border-radius:12px;padding:12px 16px;font-size:15px}
 .login-error.show{display:block}
 .cover-join{margin-top:clamp(28px,4vw,46px);background:rgba(255,255,255,.96);color:#12141C;border-radius:24px;padding:clamp(24px,3.6vw,40px);display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(20px,4vw,44px);box-shadow:0 30px 70px rgba(0,0,0,.35)}
@@ -973,7 +978,7 @@ button:disabled{opacity:.45;cursor:default}
           <p>Our mission is to help families, investors, builders, and developers across Metro Detroit buy, sell, and build with confidence — with one cohesive team, guided by innovative strategies, tech-focused marketing techniques, and proven negotiation insights. Our people teach the process, tell the truth, and stand behind every step, so every transaction builds equity, legacy, and wealth that lasts beyond the closing table.</p>
         </div>
       </div>
-      <div class="login-card cover-comp" aria-label="Compensation in plain language" style="background:#001C86;color:#fff"><div class="eyebrow" style="color:#fff">Compensation in Plain Language</div><h2 style="color:#fff">What you keep, plainly.</h2><div class="table-wrap"><table><tbody>
+      <div class="login-card cover-comp" aria-label="Compensation in plain language" style="background:#fff;color:#001C86"><div class="eyebrow">Compensation in Plain Language</div><h2>What you keep, plainly.</h2><div class="table-wrap"><table><tbody>
           <tr><td><b>Your transaction fee</b> — paid by you, every deal, including your first 14</td><td class="num"><b>$300 / deal</b></td></tr>
           <tr><td><b>Client compliance fee</b> — paid by the client, separate from your transaction fee</td><td class="num"><b>$595 / deal</b></td></tr>
           <tr><td>First 14 deals — client compliance fee to the brokerage</td><td class="num"><b>$595 / deal</b></td></tr>
@@ -983,7 +988,7 @@ button:disabled{opacity:.45;cursor:default}
           <tr><td>Platform, first 30 days</td><td class="num"><b>Waived</b></td></tr>
           <tr><td>Onboarding</td><td class="num"><b>$159 one time</b></td></tr>
           <tr><td>Company-provided leads</td><td class="num"><b>25%</b></td></tr>
-        </tbody></table></div><p class="meta" style="margin-top:10px;color:#fff">Company-provided leads 25%. Full terms in independent contractor agreement.</p></div>
+        </tbody></table></div><p class="meta" style="margin-top:10px">Company-provided leads 25%. Full terms in independent contractor agreement.</p></div>
     </div>
     <section class="cover-values" aria-labelledby="coverValuesH">
       <div class="eyebrow">How we work</div>
