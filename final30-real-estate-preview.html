@@ -572,7 +572,7 @@ function cfSend(){
 #legacyChatBtn .lc-label{font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.05;text-align:center}
 body.legacy-cookie-visible #legacyChatBtn{bottom:calc(var(--legacy-cookie-h,150px) + 18px)}
 body.legacy-cookie-visible #legacyChatPrompt,body.legacy-cookie-visible #legacyChatPanel{bottom:calc(var(--legacy-cookie-h,150px) + 108px)}
-#legacyChatPrompt{position:fixed;right:18px;bottom:76px;z-index:9998;background:#fff;color:#16263f;border:1px solid #dde4ea;border-radius:14px;padding:14px 16px;max-width:290px;box-shadow:0 12px 32px rgba(0,0,0,.22);display:none;font-size:14.5px;line-height:1.45}
+#legacyChatPrompt{display:none!important;position:fixed;right:18px;bottom:76px;z-index:9998;background:#fff;color:#16263f;border:1px solid #dde4ea;border-radius:14px;padding:14px 16px;max-width:290px;box-shadow:0 12px 32px rgba(0,0,0,.22);display:none;font-size:14.5px;line-height:1.45}
 #legacyChatPrompt button{margin-top:10px;background:#001C86;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
 #legacyChatPrompt .lc-x{position:absolute;top:6px;right:10px;background:none;color:#5b6478;padding:2px;font-size:16px}
 #legacyChatPanel{position:fixed;right:18px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 100px));overflow:auto;background:#fff;color:#16263f;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.32);display:none;border:1px solid #dde4ea}
@@ -702,7 +702,7 @@ window.legacyApplyCookiePrefs=function(prefs){/* GA / Meta pixel loaders attach 
 (function(){var saved=null;try{saved=localStorage.getItem('legacyCookiePrefs');}catch(e){}
 if(!saved){var gpc=(navigator.globalPrivacyControl===true);if(gpc){legacyCookieSave(false,false);}else{document.getElementById('legacyCookie').style.display='block';legacyCookieSync();}}
 else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
-(function legacyPromptTimer(){setTimeout(function(){try{if(sessionStorage.getItem('legacyChatPromptDismissed'))return;}catch(e){}if(document.body.classList.contains('legacy-cookie-visible')||!document.getElementById('legacyChatBtn').classList.contains('legacy-chat-visible')){legacyPromptTimer();return;}var p=document.getElementById('legacyChatPanel');if(p.style.display!=='block')document.getElementById('legacyChatPrompt').style.display='block';},20000);})();})();
+(function legacyPromptTimer(){setTimeout(function(){try{if(sessionStorage.getItem('legacyChatPromptDismissed'))return;}catch(e){}if(document.body.classList.contains('legacy-cookie-visible')||!document.getElementById('legacyChatBtn').classList.contains('legacy-chat-visible')){legacyPromptTimer();return;}var p=document.getElementById('legacyChatPanel');if(p.style.display!=='block');},20000);})();})();
 </script>
 
 <script>(function(){var btn=document.getElementById('legacyChatBtn'),hero=document.querySelector('.hero');if(!btn||!hero)return;function setChatVisible(past){btn.classList.toggle('legacy-chat-visible',!!past);if(!past){var pr=document.getElementById('legacyChatPrompt');if(pr)pr.style.display='none';}}if('IntersectionObserver' in window){new IntersectionObserver(function(entries){entries.forEach(function(e){setChatVisible(!e.isIntersecting&&e.boundingClientRect.top<0);});},{threshold:0}).observe(hero);}else{function onScroll(){setChatVisible(window.scrollY>hero.offsetTop+hero.offsetHeight);}window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();}})();</script></body></html>
