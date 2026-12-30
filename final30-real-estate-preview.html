@@ -565,8 +565,13 @@ function cfSend(){
 }
 </script>
 <style>nav.main{gap:10px !important}nav.main a{padding:8px 5px !important;font-size:12px !important}.center-link a.btn-blue{color:#fff !important}@media(min-width:901px){.hbar{gap:16px !important}}@media(max-width:860px){nav.main{gap:10px !important}nav.main a{padding:6px 6px !important;font-size:11.5px !important}}</style><script>var v=document.getElementById("heroVideo");if(v){if(window.innerWidth<=1024&&!v.src.includes("mobile")){v.src="legacy-hero-loop-mobile.mp4";}v.muted=true;var p=v.play();if(p)p.catch(function(){});}</script><style>@media(max-width:900px){.hero{padding:210px 0 42px}.hero .herobg{object-position:center center}}</style><style>
-#legacyChatBtn{position:fixed;right:18px;bottom:18px;z-index:9998;background:#001C86;color:#fff;border:2px solid #c0c8d8;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:15px}
-#legacyChatBtn:hover{background:#0a2f9e}
+#legacyChatBtn{position:fixed;right:18px;bottom:18px;z-index:9998;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#2f5beb,#001C86 68%);color:#fff;border:3px solid #c0c8d8;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.30);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit}
+#legacyChatBtn:hover{background:radial-gradient(circle at 32% 28%,#4a74f5,#0a2f9e 68%)}
+#legacyChatBtn:after{content:"";position:absolute;left:12px;bottom:-7px;width:18px;height:18px;background:#001C86;border-right:3px solid #c0c8d8;border-bottom:3px solid #c0c8d8;transform:rotate(48deg) skew(18deg);border-bottom-right-radius:5px;z-index:-1}
+#legacyChatBtn .lc-icon{font-size:27px;line-height:1}
+#legacyChatBtn .lc-label{font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.05;text-align:center}
+body.legacy-cookie-visible #legacyChatBtn{bottom:calc(var(--legacy-cookie-h,150px) + 18px)}
+body.legacy-cookie-visible #legacyChatPrompt,body.legacy-cookie-visible #legacyChatPanel{bottom:calc(var(--legacy-cookie-h,150px) + 108px)}
 #legacyChatPrompt{position:fixed;right:18px;bottom:76px;z-index:9998;background:#fff;color:#16263f;border:1px solid #dde4ea;border-radius:14px;padding:14px 16px;max-width:290px;box-shadow:0 12px 32px rgba(0,0,0,.22);display:none;font-size:14.5px;line-height:1.45}
 #legacyChatPrompt button{margin-top:10px;background:#001C86;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
 #legacyChatPrompt .lc-x{position:absolute;top:6px;right:10px;background:none;color:#5b6478;padding:2px;font-size:16px}
@@ -607,9 +612,9 @@ function cfSend(){
 #legacyPrefsSubmit{width:100%;background:#001C86;color:#fff;border:0;border-radius:10px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
 .legacy-draft{background:#fff4d6;border:1px solid #e5c15c;border-radius:10px;padding:10px 14px;font-weight:700;color:#6b5410}
 #legacyCookieFooterBtn{background:none;border:0;color:#9aa5b8;text-decoration:underline;cursor:pointer;font-size:12.5px;padding:4px}
-@media(max-width:600px){#legacyChatBtn{right:12px;bottom:12px;padding:12px 16px}#legacyChatPanel{right:12px;bottom:68px}#legacyChatPrompt{right:12px;bottom:68px}}
+@media(max-width:600px){#legacyChatBtn{right:12px;bottom:12px;width:72px;height:72px}#legacyChatPanel{right:12px;bottom:96px}#legacyChatPrompt{right:12px;bottom:96px}body.legacy-cookie-visible #legacyChatBtn{bottom:calc(var(--legacy-cookie-h,170px) + 14px)}body.legacy-cookie-visible #legacyChatPrompt,body.legacy-cookie-visible #legacyChatPanel{bottom:calc(var(--legacy-cookie-h,170px) + 98px)}}
 </style>
-<button type="button" id="legacyChatBtn" aria-haspopup="dialog" aria-expanded="false" onclick="toggleLegacyChat()">💬 Chat with Legacy</button>
+<button type="button" id="legacyChatBtn" aria-label="Chat with Legacy" title="Chat with Legacy" aria-haspopup="dialog" aria-expanded="false" onclick="toggleLegacyChat()"><span class="lc-icon" aria-hidden="true">💬</span><span class="lc-label">Chat with<br>Legacy</span></button>
 <div id="legacyChatPrompt" role="status">
  <button type="button" class="lc-x" aria-label="Dismiss chat invitation" onclick="dismissLegacyPrompt()">×</button>
  <strong>Questions about buying, selling, or financing?</strong><br>Chat with Legacy — we’ll point you in the right direction.
@@ -685,7 +690,9 @@ function lcSend(){var msg=document.getElementById('lcText').value.trim();var nam
 var legacyPrefsDraft={functional:false,targeting:false};
 function legacyPrefPaint(){document.getElementById('lcFuncYes').classList.toggle('on',legacyPrefsDraft.functional);document.getElementById('lcFuncNo').classList.toggle('on',!legacyPrefsDraft.functional);document.getElementById('lcTargYes').classList.toggle('on',legacyPrefsDraft.targeting);document.getElementById('lcTargNo').classList.toggle('on',!legacyPrefsDraft.targeting);}
 function legacyPrefSet(k,v){legacyPrefsDraft[k]=v;legacyPrefPaint();}
-function legacyCookieSave(functional,targeting){var prefs={required:true,functional:!!functional,targeting:!!targeting,updated:new Date().toISOString()};try{localStorage.setItem('legacyCookiePrefs',JSON.stringify(prefs));localStorage.setItem('legacyCookieChoice',(functional||targeting)?'accepted':'declined');}catch(e){}document.getElementById('legacyCookie').style.display='none';closeLegacyPrefs();if(window.legacyApplyCookiePrefs)window.legacyApplyCookiePrefs(prefs);}
+function legacyCookieSync(){var c=document.getElementById('legacyCookie');var vis=c&&c.style.display!=='none'&&c.style.display!=='';document.body.classList.toggle('legacy-cookie-visible',!!vis);if(vis)document.documentElement.style.setProperty('--legacy-cookie-h',c.offsetHeight+'px');}
+window.addEventListener('resize',legacyCookieSync);
+function legacyCookieSave(functional,targeting){var prefs={required:true,functional:!!functional,targeting:!!targeting,updated:new Date().toISOString()};try{localStorage.setItem('legacyCookiePrefs',JSON.stringify(prefs));localStorage.setItem('legacyCookieChoice',(functional||targeting)?'accepted':'declined');}catch(e){}document.getElementById('legacyCookie').style.display='none';legacyCookieSync();closeLegacyPrefs();if(window.legacyApplyCookiePrefs)window.legacyApplyCookiePrefs(prefs);}
 function openLegacyPrefs(){try{var p=JSON.parse(localStorage.getItem('legacyCookiePrefs')||'null');if(p){legacyPrefsDraft.functional=!!p.functional;legacyPrefsDraft.targeting=!!p.targeting;}}catch(e){}legacyPrefPaint();document.getElementById('legacyPrefsOverlay').style.display='flex';}
 function closeLegacyPrefs(){var o=document.getElementById('legacyPrefsOverlay');if(o)o.style.display='none';}
 function submitLegacyPrefs(){legacyCookieSave(legacyPrefsDraft.functional,legacyPrefsDraft.targeting);}
@@ -693,9 +700,9 @@ function openLegacyPrivacy(e){if(e)e.preventDefault();document.getElementById('l
 function closeLegacyPrivacy(){document.getElementById('legacyPrivacyOverlay').style.display='none';}
 window.legacyApplyCookiePrefs=function(prefs){/* GA / Meta pixel loaders attach here and must check prefs.functional / prefs.targeting before loading. Nothing loads before consent. */};
 (function(){var saved=null;try{saved=localStorage.getItem('legacyCookiePrefs');}catch(e){}
-if(!saved){var gpc=(navigator.globalPrivacyControl===true);if(gpc){legacyCookieSave(false,false);}else{document.getElementById('legacyCookie').style.display='block';}}
+if(!saved){var gpc=(navigator.globalPrivacyControl===true);if(gpc){legacyCookieSave(false,false);}else{document.getElementById('legacyCookie').style.display='block';legacyCookieSync();}}
 else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
-setTimeout(function(){try{if(sessionStorage.getItem('legacyChatPromptDismissed'))return;}catch(e){}var p=document.getElementById('legacyChatPanel');if(p.style.display!=='block')document.getElementById('legacyChatPrompt').style.display='block';},20000);})();
+(function legacyPromptTimer(){setTimeout(function(){try{if(sessionStorage.getItem('legacyChatPromptDismissed'))return;}catch(e){}if(document.body.classList.contains('legacy-cookie-visible')){legacyPromptTimer();return;}var p=document.getElementById('legacyChatPanel');if(p.style.display!=='block')document.getElementById('legacyChatPrompt').style.display='block';},20000);})();})();
 </script>
 
 </body></html>
