@@ -640,7 +640,7 @@ body.legacy-cookie-visible #legacyChatPrompt,body.legacy-cookie-visible #legacyC
  <strong>Questions about buying, selling, or financing?</strong><br>Chat with Legacy — we’ll point you in the right direction.
  <br><button type="button" onclick="dismissLegacyPrompt();toggleLegacyChat(true)">Start chat</button>
 </div>
-<div id="legacyChatPanel" role="dialog" aria-modal="false" aria-label="Chat with Legacy Solutions">
+<div id="legacyChatPanel" style="display:none" role="dialog" aria-modal="false" aria-label="Chat with Legacy Solutions">
  <div class="lc-head"><button type="button" class="lc-close" aria-label="Close chat" onclick="toggleLegacyChat(false)">&times;</button><strong>Chat with Legacy</strong><p>Legacy Solutions Realty · Legacy Equity Solutions, Powered by NEXA Lending</p></div>
  <div class="lc-body">
   <div class="lc-msg">Welcome to Legacy Solutions. I’m an automated assistant — not a licensed agent — here to help you get started and connect you with Nina Henderson-Myers’ team. What brings you in today?</div>
@@ -703,7 +703,9 @@ body.legacy-cookie-visible #legacyChatPrompt,body.legacy-cookie-visible #legacyC
 </div>
 <script>
 var lcTopic='';
-function toggleLegacyChat(open){var p=document.getElementById('legacyChatPanel'),b=document.getElementById('legacyChatBtn');var show=(open===true)?true:(p.style.display!=='block');p.style.display=show?'block':'none';b.setAttribute('aria-expanded',show?'true':'false');if(show)dismissLegacyPrompt();}
+function toggleLegacyChat(open){var p=document.getElementById('legacyChatPanel'),b=document.getElementById('legacyChatBtn');if(!p)return;var isOpen=p.style.display==='flex'||p.style.display==='block';var show=(open===true)?true:(open===false)?false:!isOpen;p.style.display=show?'flex':'none';p.setAttribute('aria-hidden',show?'false':'true');if(b)b.setAttribute('aria-expanded',show?'true':'false');if(show)dismissLegacyPrompt();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)toggleLegacyChat(false);});
+document.addEventListener('DOMContentLoaded',function(){var p=document.getElementById('legacyChatPanel');if(p){p.style.display='none';p.setAttribute('aria-hidden','true');}var b=document.getElementById('legacyChatBtn');if(b)b.setAttribute('aria-expanded','false');});
 function dismissLegacyPrompt(){document.getElementById('legacyChatPrompt').style.display='none';try{sessionStorage.setItem('legacyChatPromptDismissed','1')}catch(e){}}
 function lcPick(btn,topic){lcTopic=topic;document.querySelectorAll('#lcOpts button').forEach(function(x){x.classList.remove('sel')});btn.classList.add('sel');var r=document.getElementById('lcReply');var msgs={Buy:'Wonderful — tell us the area, price range, and timeline you have in mind, and we’ll follow up personally.',Sell:'Great — tell us about your home and your timeline, and we’ll follow up with next steps and a market conversation.',Invest:'Excellent — tell us your investment goals, areas, and whether you’re looking at rentals, flips, or multi-family.',Mortgage:'Happy to help you explore options. Share your goal (purchase, refinance, or questions) and timeline — a licensed Mortgage Loan Originator will review personally. No rates or approvals are promised in chat.','Book consultation':'Perfect — use the booking button below to pick a time, or send a message and we’ll reach out.'};r.textContent=msgs[topic]||'';r.style.display='block';}
 function lcSend(){var msg=document.getElementById('lcText').value.trim();var name=document.getElementById('lcName').value.trim();var email=document.getElementById('lcEmail').value.trim();var phone=document.getElementById('lcPhone').value.trim();var subject=encodeURIComponent('Website chat - '+(lcTopic||'General inquiry')+(name?' - '+name:''));var lines=['Topic: '+(lcTopic||'(not selected)'),'Name: '+(name||'(not provided)'),'Email: '+(email||'(not provided)'),'Phone: '+(phone||'(not provided)'),'','Message:',(msg||'(no message)'),'','Sent from the Legacy Solutions website chat.'];window.location.href='mailto:info@legacysolutionshq.com?subject='+subject+'&body='+encodeURIComponent(lines.join(String.fromCharCode(10)));}
@@ -916,8 +918,7 @@ else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
 <script>
 (function(){
  var p=document.getElementById('legacyChatPanel');
- var orig=window.toggleLegacyChat;
- if(p&&typeof orig==='function'){window.toggleLegacyChat=function(open){orig(open);p.style.display=(p.style.display==='block')?'flex':p.style.display;};}
+ if(p){p.style.display='none';}
  function idxFit(){if(window.innerWidth>1024)return;var w=document.getElementById('idx-frame-wrap'),f=document.getElementById('idx-live-real-estate');if(!w||!f)return;
   w.style.setProperty('overflow-x','hidden','important');w.style.setProperty('height','auto','important');
   f.style.setProperty('width','100%','important');f.style.setProperty('min-width','0','important');
