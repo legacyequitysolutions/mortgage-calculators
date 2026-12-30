@@ -564,5 +564,78 @@ function cfSend(){
  .finally(function(){btn.textContent='Request Sent \u2014 We\'ll Be In Touch!';});
 }
 </script>
-<style>nav.main{gap:10px !important}nav.main a{padding:8px 5px !important;font-size:12px !important}.center-link a.btn-blue{color:#fff !important}@media(min-width:901px){.hbar{gap:16px !important}}@media(max-width:860px){nav.main{gap:10px !important}nav.main a{padding:6px 6px !important;font-size:11.5px !important}}</style><script>var v=document.getElementById("heroVideo");if(v){if(window.innerWidth<=1024&&!v.src.includes("mobile")){v.src="legacy-hero-loop-mobile.mp4";}v.muted=true;var p=v.play();if(p)p.catch(function(){});}</script><style>@media(max-width:900px){.hero{padding:210px 0 42px}.hero .herobg{object-position:center center}}</style></body></html
->
+<style>nav.main{gap:10px !important}nav.main a{padding:8px 5px !important;font-size:12px !important}.center-link a.btn-blue{color:#fff !important}@media(min-width:901px){.hbar{gap:16px !important}}@media(max-width:860px){nav.main{gap:10px !important}nav.main a{padding:6px 6px !important;font-size:11.5px !important}}</style><script>var v=document.getElementById("heroVideo");if(v){if(window.innerWidth<=1024&&!v.src.includes("mobile")){v.src="legacy-hero-loop-mobile.mp4";}v.muted=true;var p=v.play();if(p)p.catch(function(){});}</script><style>@media(max-width:900px){.hero{padding:210px 0 42px}.hero .herobg{object-position:center center}}</style><style>
+#legacyChatBtn{position:fixed;right:18px;bottom:18px;z-index:9998;background:#001C86;color:#fff;border:2px solid #c0c8d8;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:15px}
+#legacyChatBtn:hover{background:#0a2f9e}
+#legacyChatPrompt{position:fixed;right:18px;bottom:76px;z-index:9998;background:#fff;color:#16263f;border:1px solid #dde4ea;border-radius:14px;padding:14px 16px;max-width:290px;box-shadow:0 12px 32px rgba(0,0,0,.22);display:none;font-size:14.5px;line-height:1.45}
+#legacyChatPrompt button{margin-top:10px;background:#001C86;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+#legacyChatPrompt .lc-x{position:absolute;top:6px;right:10px;background:none;color:#5b6478;padding:2px;font-size:16px}
+#legacyChatPanel{position:fixed;right:18px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 100px));overflow:auto;background:#fff;color:#16263f;border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.32);display:none;border:1px solid #dde4ea}
+#legacyChatPanel .lc-head{background:#001C86;color:#fff;padding:16px 18px;border-radius:18px 18px 0 0}
+#legacyChatPanel .lc-head strong{font-size:17px}
+#legacyChatPanel .lc-head p{margin:4px 0 0;font-size:12.5px;color:#d5deee}
+#legacyChatPanel .lc-body{padding:16px 18px}
+#legacyChatPanel .lc-msg{background:#edf1f3;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin-bottom:12px}
+.lc-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lc-opts button{background:#fff;border:1.5px solid #001C86;color:#001C86;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13.5px}
+.lc-opts button.sel,.lc-opts button:hover{background:#001C86;color:#fff}
+#legacyChatPanel label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+#legacyChatPanel input,#legacyChatPanel textarea{width:100%;box-sizing:border-box;border:1px solid #c9d3e0;border-radius:9px;padding:10px 12px;font-size:14.5px;font-family:inherit}
+#legacyChatPanel .lc-send{width:100%;margin-top:14px;background:#001C86;color:#fff;border:0;border-radius:10px;padding:13px;font-weight:800;font-size:15px;cursor:pointer}
+#legacyChatPanel .lc-book{display:block;text-align:center;margin-top:10px;color:#001C86;font-weight:800;text-decoration:none;border:1.5px solid #001C86;border-radius:10px;padding:11px}
+#legacyChatPanel .lc-note{font-size:11.5px;color:#5b6478;line-height:1.5;margin-top:12px}
+#legacyCookie{position:fixed;left:0;right:0;bottom:0;z-index:9997;background:#101e33;color:#e7edf7;padding:14px 18px;display:none;box-shadow:0 -8px 28px rgba(0,0,0,.25)}
+#legacyCookie .lc-wrap{max-width:1100px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#legacyCookie p{margin:0;font-size:13.5px;line-height:1.5;flex:1 1 420px}
+#legacyCookie a{color:#9db8ff}
+#legacyCookie button{border-radius:9px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:14px}
+#legacyCookieAccept{background:#001C86;color:#fff;border:1.5px solid #c0c8d8}
+#legacyCookieReject{background:transparent;color:#e7edf7;border:1.5px solid #8a97ad}
+@media(max-width:600px){#legacyChatBtn{right:12px;bottom:12px;padding:12px 16px}#legacyChatPanel{right:12px;bottom:68px}#legacyChatPrompt{right:12px;bottom:68px}}
+</style>
+<button type="button" id="legacyChatBtn" aria-haspopup="dialog" aria-expanded="false" onclick="toggleLegacyChat()">💬 Chat with Legacy</button>
+<div id="legacyChatPrompt" role="status">
+ <button type="button" class="lc-x" aria-label="Dismiss chat invitation" onclick="dismissLegacyPrompt()">×</button>
+ <strong>Questions about buying, selling, or financing?</strong><br>Chat with Legacy — we’ll point you in the right direction.
+ <br><button type="button" onclick="dismissLegacyPrompt();toggleLegacyChat(true)">Start chat</button>
+</div>
+<div id="legacyChatPanel" role="dialog" aria-modal="false" aria-label="Chat with Legacy Solutions">
+ <div class="lc-head"><strong>Chat with Legacy</strong><p>Legacy Solutions Realty · Legacy Equity Solutions, Powered by NEXA Lending</p></div>
+ <div class="lc-body">
+  <div class="lc-msg">Welcome to Legacy Solutions. I’m an automated assistant — not a licensed agent — here to help you get started and connect you with Nina Henderson-Myers’ team. What brings you in today?</div>
+  <div class="lc-opts" id="lcOpts">
+   <button type="button" onclick="lcPick(this,'Buy')">Buy</button>
+   <button type="button" onclick="lcPick(this,'Sell')">Sell</button>
+   <button type="button" onclick="lcPick(this,'Invest')">Invest</button>
+   <button type="button" onclick="lcPick(this,'Mortgage')">Mortgage</button>
+   <button type="button" onclick="lcPick(this,'Book consultation')">Book consultation</button>
+  </div>
+  <div class="lc-msg" id="lcReply" style="display:none"></div>
+  <label for="lcText">Your message</label>
+  <textarea id="lcText" rows="3" placeholder="Tell us what you’re looking for, your timeline, or your question…"></textarea>
+  <label for="lcName">Name (optional)</label><input id="lcName" autocomplete="name">
+  <label for="lcEmail">Email (optional)</label><input id="lcEmail" type="email" autocomplete="email">
+  <label for="lcPhone">Phone (optional)</label><input id="lcPhone" type="tel" autocomplete="tel">
+  <button type="button" class="lc-send" onclick="lcSend()">Send to Legacy Solutions</button>
+  <a class="lc-book" href="https://calendar.app.google/4AA1ZqRJ4LdUU5739" target="_blank" rel="noopener">Book a free consultation →</a>
+  <p class="lc-note">Automated assistant for general information only. No rate quotes, approval promises, or credit-score predictions are made here; mortgage options are reviewed personally by a licensed Mortgage Loan Originator (Nina Henderson-Myers, NMLS #2092195; company NMLS #1660690). Please don’t send Social Security numbers, full account numbers, or documents in chat. Equal Housing Opportunity.</p>
+ </div>
+</div>
+<div id="legacyCookie" role="region" aria-label="Cookie notice">
+ <div class="lc-wrap">
+  <p>We use cookies to improve your experience, understand site traffic, and support our marketing. You can accept or reject non-essential cookies. See our <a href="#">Privacy Policy</a>.</p>
+  <div><button type="button" id="legacyCookieReject" onclick="legacyCookieChoice('rejected')">Reject</button> <button type="button" id="legacyCookieAccept" onclick="legacyCookieChoice('accepted')">Accept</button></div>
+ </div>
+</div>
+<script>
+var lcTopic='';
+function toggleLegacyChat(open){var p=document.getElementById('legacyChatPanel'),b=document.getElementById('legacyChatBtn');var show=(open===true)?true:(p.style.display!=='block');p.style.display=show?'block':'none';b.setAttribute('aria-expanded',show?'true':'false');if(show)dismissLegacyPrompt();}
+function dismissLegacyPrompt(){document.getElementById('legacyChatPrompt').style.display='none';try{sessionStorage.setItem('legacyChatPromptDismissed','1')}catch(e){}}
+function lcPick(btn,topic){lcTopic=topic;document.querySelectorAll('#lcOpts button').forEach(function(x){x.classList.remove('sel')});btn.classList.add('sel');var r=document.getElementById('lcReply');var msgs={Buy:'Wonderful — tell us the area, price range, and timeline you have in mind, and we’ll follow up personally.',Sell:'Great — tell us about your home and your timeline, and we’ll follow up with next steps and a market conversation.',Invest:'Excellent — tell us your investment goals, areas, and whether you’re looking at rentals, flips, or multi-family.',Mortgage:'Happy to help you explore options. Share your goal (purchase, refinance, or questions) and timeline — a licensed Mortgage Loan Originator will review personally. No rates or approvals are promised in chat.','Book consultation':'Perfect — use the booking button below to pick a time, or send a message and we’ll reach out.'};r.textContent=msgs[topic]||'';r.style.display='block';}
+function lcSend(){var msg=document.getElementById('lcText').value.trim();var name=document.getElementById('lcName').value.trim();var email=document.getElementById('lcEmail').value.trim();var phone=document.getElementById('lcPhone').value.trim();var subject=encodeURIComponent('Website chat - '+(lcTopic||'General inquiry')+(name?' - '+name:''));var lines=['Topic: '+(lcTopic||'(not selected)'),'Name: '+(name||'(not provided)'),'Email: '+(email||'(not provided)'),'Phone: '+(phone||'(not provided)'),'','Message:',(msg||'(no message)'),'','Sent from the Legacy Solutions website chat.'];window.location.href='mailto:info@legacysolutionshq.com?subject='+subject+'&body='+encodeURIComponent(lines.join(String.fromCharCode(10)));}
+function legacyCookieChoice(choice){try{localStorage.setItem('legacyCookieChoice',choice)}catch(e){}document.getElementById('legacyCookie').style.display='none';}
+(function(){try{if(!localStorage.getItem('legacyCookieChoice'))document.getElementById('legacyCookie').style.display='block';}catch(e){document.getElementById('legacyCookie').style.display='block';}
+setTimeout(function(){try{if(sessionStorage.getItem('legacyChatPromptDismissed'))return;}catch(e){}var p=document.getElementById('legacyChatPanel');if(p.style.display!=='block')document.getElementById('legacyChatPrompt').style.display='block';},20000);})();
+</script>
+
+</body></html>
