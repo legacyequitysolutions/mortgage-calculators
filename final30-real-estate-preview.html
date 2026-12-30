@@ -806,7 +806,7 @@ else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
   if(!w||!f)return;
   if(window.innerWidth>900){f.style.transform='';f.style.width='';f.style.minWidth='';f.style.height='';w.style.height='';w.style.overflowX='';return}
   w.style.overflowX='hidden';w.style.height='auto';
-  f.style.transform='none';f.style.width='100%';f.style.minWidth='0';f.style.height='1100px';
+  f.style.transform='none';f.style.width='100%';f.style.minWidth='0';f.style.height='700px';
  }
  var origSetIdx=window.setIdx;
  if(typeof origSetIdx==='function'){window.setIdx=function(code,btn){origSetIdx(code,btn);setTimeout(fit,50);};}
@@ -871,7 +871,7 @@ else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
   if(window.innerWidth>1024){f.style.removeProperty('transform');return}
   w.style.setProperty('overflow-x','hidden','important');w.style.setProperty('height','auto','important');
   f.style.setProperty('transform','none','important');f.style.setProperty('width','100%','important');
-  f.style.setProperty('min-width','0','important');f.style.setProperty('height','1100px','important');
+  f.style.setProperty('min-width','0','important');f.style.setProperty('height','700px','important');
  }
  var origSetIdx=window.setIdx;
  if(typeof origSetIdx==='function'&&!origSetIdx.__legacyWrapped){var wrapped=function(code,btn){origSetIdx(code,btn);setTimeout(fit,50);};wrapped.__legacyWrapped=true;window.setIdx=wrapped;}
@@ -898,7 +898,7 @@ else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
  body section.featlist{padding-top:16px!important}
  /* IDX full width, readable, no clipping */
  body #idx-frame-wrap{overflow:hidden!important;height:auto!important;width:100%!important;max-width:100%!important;background:#fff!important;border-radius:12px!important}
- body #idx-live-real-estate{width:100%!important;min-width:0!important;max-width:100%!important;height:1100px!important;min-height:900px!important;transform:none!important;display:block!important;border:0!important}
+ body #idx-live-real-estate{width:100%!important;min-width:0!important;max-width:100%!important;height:700px!important;min-height:0!important;transform:none!important;display:block!important;border:0!important}
  body #idx-agree-guide{font-size:14px;line-height:1.45}
  /* Chat smaller + panel fits phone, close + Send visible */
  body #legacyChatBtn{width:48px!important;height:48px!important;right:8px!important;bottom:8px!important;border-width:2px!important}
@@ -917,13 +917,26 @@ else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
 (function(){
  var p=document.getElementById('legacyChatPanel');
  var orig=window.toggleLegacyChat;
- if(p&&typeof orig==='function'){window.toggleLegacyChat=function(open){orig(open);if(window.innerWidth<=1024)p.style.display=(p.style.display==='block')?'flex':p.style.display;};}
+ if(p&&typeof orig==='function'){window.toggleLegacyChat=function(open){orig(open);p.style.display=(p.style.display==='block')?'flex':p.style.display;};}
  function idxFit(){if(window.innerWidth>1024)return;var w=document.getElementById('idx-frame-wrap'),f=document.getElementById('idx-live-real-estate');if(!w||!f)return;
   w.style.setProperty('overflow-x','hidden','important');w.style.setProperty('height','auto','important');
   f.style.setProperty('width','100%','important');f.style.setProperty('min-width','0','important');
-  f.style.setProperty('height','1100px','important');f.style.setProperty('transform','none','important');}
+  f.style.setProperty('height','700px','important');f.style.setProperty('transform','none','important');}
  window.addEventListener('resize',idxFit);window.addEventListener('load',idxFit);
  setTimeout(idxFit,200);setTimeout(idxFit,900);setTimeout(idxFit,1800);
 })();
 </script>
+<style id="legacy-formatting-final">
+/* Chat panel: clear top-right close + sticky Send, all widths */
+body #legacyChatPanel{flex-direction:column;overflow:hidden}
+body #legacyChatPanel .lc-head{position:relative;padding-right:56px;flex:none}
+body #legacyChatPanel .lc-close{position:absolute;right:10px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+body #legacyChatPanel .lc-close:hover,body #legacyChatPanel .lc-close:focus{background:rgba(255,255,255,.32);outline:2px solid #fff;outline-offset:1px}
+body #legacyChatPanel .lc-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+body #legacyChatPanel .lc-send{position:sticky;bottom:0;z-index:3;background:#001C86;box-shadow:0 -8px 18px rgba(255,255,255,.95)}
+@media(max-width:1024px){
+ body #idx-frame-wrap{height:700px!important;max-height:700px!important;overflow:hidden!important}
+ body #idx-live-real-estate{height:700px!important;min-height:0!important;max-height:700px!important}
+}
+</style>
 </body></html>
