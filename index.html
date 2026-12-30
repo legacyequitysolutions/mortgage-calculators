@@ -475,7 +475,7 @@ function closeLegacyPrefs(){var o=document.getElementById('legacyPrefsOverlay');
 function submitLegacyPrefs(){legacyCookieSave(legacyPrefsDraft.functional,legacyPrefsDraft.targeting);}
 function openLegacyPrivacy(e){if(e)e.preventDefault();document.getElementById('legacyPrivacyOverlay').style.display='flex';}
 function closeLegacyPrivacy(){document.getElementById('legacyPrivacyOverlay').style.display='none';}
-window.legacyApplyCookiePrefs=function(prefs){/* GA / Meta pixel loaders attach here and must check prefs.functional / prefs.targeting before loading. Nothing loads before consent. */};
+window.legacyApplyCookiePrefs=function(prefs){/* GA4 G-DT3GEXTLC3 consent-gated: loads only if Functional & Analytics accepted. */window['ga-disable-G-DT3GEXTLC3']=!(prefs&&prefs.functional);if(!prefs||!prefs.functional||window.__legacyGA4Loaded)return;window.__legacyGA4Loaded=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-DT3GEXTLC3';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-DT3GEXTLC3');};
 (function(){var saved=null;try{saved=localStorage.getItem('legacyCookiePrefs');}catch(e){}
 if(!saved){var gpc=(navigator.globalPrivacyControl===true);if(gpc){legacyCookieSave(false,false);}else{document.getElementById('legacyCookie').style.display='block';legacyCookieSync();}}
 else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
