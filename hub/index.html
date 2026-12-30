@@ -652,6 +652,8 @@ body.locked .cover-page{display:block;min-height:100vh;background-color:#000B3D;
 .cover-mission .eyebrow{color:var(--silver)}
 .cover-mission p{color:#E9EDFB;font-size:17px;line-height:1.7;margin:10px 0 0}
 .cover-values{margin-top:clamp(28px,4vw,46px);text-align:center}
+.cover-grid .cover-values{margin-top:24px}
+.cover-grid .cover-values h2{font-size:clamp(30px,3.4vw,40px)}
 .cover-values .eyebrow{color:var(--silver)}
 .cover-values h2{font-size:clamp(34px,4.6vw,48px);font-weight:600;margin-top:8px}
 .cover-values h2 em{font-style:italic;color:var(--silver)}
@@ -1001,6 +1003,17 @@ button:disabled{opacity:.45;cursor:default}
           <div class="eyebrow">Our mission</div>
           <p>Our mission is to help families, investors, builders, and developers across Metro Detroit buy, sell, and build with confidence — with one cohesive team, guided by innovative strategies, tech-focused marketing techniques, and proven negotiation insights. Our people teach the process, tell the truth, and stand behind every step, so every transaction builds equity, legacy, and wealth that lasts beyond the closing table.</p>
         </div>
+<section class="cover-values" aria-labelledby="coverValuesH">
+      <div class="eyebrow">How we work</div>
+      <h2 id="coverValuesH">Our <em>core values</em></h2>
+      <div class="cover-values-grid">
+        <article class="cover-value"><div class="vnum">Value one</div><h3>Professionalism</h3><p>Prepared, polished, and accountable on every transaction, from first consultation to closing.</p></article>
+        <article class="cover-value"><div class="vnum">Value two</div><h3>Integrity</h3><p>We tell the truth and do what we say we’ll do — no shortcuts, no hidden agendas.</p></article>
+        <article class="cover-value"><div class="vnum">Value three</div><h3>Innovation</h3><p>Current market data, modern marketing, and smart strategy — not yesterday’s playbook.</p></article>
+        <article class="cover-value"><div class="vnum">Value four</div><h3>Education</h3><p>We teach the process, so every client understands their options and decides with confidence.</p></article>
+        <article class="cover-value"><div class="vnum">Value five</div><h3>People</h3><p>Relationships first — serving families, building community, and building legacy together.</p></article>
+      </div>
+    </section>
       <div class="login-card cover-comp" aria-label="Compensation in plain language" style="background:#fff;color:#001C86;margin-top:24px"><div class="eyebrow">Compensation in Plain Language</div><h2>What you keep, plainly.</h2><div class="table-wrap"><table><tbody>
           <tr><td><b>Your transaction fee</b> — paid by you, every deal, including your first 14</td><td class="num"><b>$300 / deal</b></td></tr>
           <tr><td><b>Client compliance fee</b> — paid by the client, separate from your transaction fee</td><td class="num"><b>$595 / deal</b></td></tr>
@@ -1027,23 +1040,13 @@ button:disabled{opacity:.45;cursor:default}
         <form id="loginForm">
           <div class="field"><label for="loginUser">Username</label><input type="text" id="loginUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required></div>
           <div class="field"><label for="loginPass">Password</label><input type="password" id="loginPass" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required style="background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px"></div>
+          <label for="stayLoggedIn" style="display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:16px"><input type="checkbox" id="stayLoggedIn" style="width:22px;height:22px;flex:0 0 auto;accent-color:#001C86"> Stay logged in</label>
           <div class="login-error" id="loginError" role="alert">That username and password don’t match. Check them and try again.</div>
           <button class="btn" type="submit" id="loginBtn" style="min-height:52px;touch-action:manipulation;position:relative;z-index:2">Log in to the Dashboard</button>
         </form>
         
       </div>
     </div>
-    <section class="cover-values" aria-labelledby="coverValuesH">
-      <div class="eyebrow">How we work</div>
-      <h2 id="coverValuesH">Our <em>core values</em></h2>
-      <div class="cover-values-grid">
-        <article class="cover-value"><div class="vnum">Value one</div><h3>Professionalism</h3><p>Prepared, polished, and accountable on every transaction, from first consultation to closing.</p></article>
-        <article class="cover-value"><div class="vnum">Value two</div><h3>Integrity</h3><p>We tell the truth and do what we say we’ll do — no shortcuts, no hidden agendas.</p></article>
-        <article class="cover-value"><div class="vnum">Value three</div><h3>Innovation</h3><p>Current market data, modern marketing, and smart strategy — not yesterday’s playbook.</p></article>
-        <article class="cover-value"><div class="vnum">Value four</div><h3>Education</h3><p>We teach the process, so every client understands their options and decides with confidence.</p></article>
-        <article class="cover-value"><div class="vnum">Value five</div><h3>People</h3><p>Relationships first — serving families, building community, and building legacy together.</p></article>
-      </div>
-    </section>
     <div class="cover-join" id="join">
       <div>
         <div class="eyebrow">Join · Get more information</div>
@@ -2087,11 +2090,13 @@ window.addEventListener('hashchange',function(){go((location.hash||'#dashboard')
 
 /* ---------- public cover + demo login (preview only, not security) ---------- */
 var DEMO_USER='agent',DEMO_PASS='legacy';
+try{if(localStorage.getItem('legacyHubStayLoggedIn')==='1'){document.getElementById('stayLoggedIn').checked=true;document.body.classList.remove('locked');}}catch(e){}
 document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();
  var u=document.getElementById('loginUser').value.trim().toLowerCase();
  var p=document.getElementById('loginPass').value.trim().toLowerCase();
  if(u===DEMO_USER&&p===DEMO_PASS){
   document.getElementById('loginError').classList.remove('show');
+  try{if(document.getElementById('stayLoggedIn').checked){localStorage.setItem('legacyHubStayLoggedIn','1');}else{localStorage.removeItem('legacyHubStayLoggedIn');}}catch(e){}
   document.body.classList.remove('locked');
   go((location.hash&&location.hash.length>1)?location.hash.slice(1):'dashboard');
   showToast('Welcome to the Legacy Solutions Hub.');
@@ -2101,6 +2106,7 @@ document.getElementById('loginForm').addEventListener('submit',function(e){e.pre
   document.getElementById('loginPass').focus();
  }});
 document.getElementById('lockBtn').addEventListener('click',function(){
+ try{localStorage.removeItem('legacyHubStayLoggedIn');document.getElementById('stayLoggedIn').checked=false;}catch(e){}
  document.body.classList.add('locked');window.scrollTo({top:0});
  document.getElementById('loginUser').focus();});
 document.querySelectorAll('[data-join-interest]').forEach(function(b){b.addEventListener('click',function(){
