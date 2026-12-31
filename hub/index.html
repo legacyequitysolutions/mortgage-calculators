@@ -487,9 +487,11 @@ summary{font-size:17.5px}select,input,textarea{font-size:16.5px}
 .crm-sub{color:var(--muted);font-size:15px;margin:5px 0 18px}
 .crm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;margin-bottom:16px}
 .crm-stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.crm-stat b{font-family:"Cormorant Garamond",serif;font-size:38px;line-height:1;color:var(--navy);display:block}
+.crm-stat b{font-family:Arial,Helvetica,sans-serif;font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--navy);display:block}
 @media(prefers-color-scheme:dark){.crm-stat b{color:#C6D2FF}}
 .crm-stat span{font-size:13.5px;color:var(--muted);font-weight:600}
+/* CRM numerals: clear sans so 1 never reads as capital I (stats/cells, pipeline counts, scores, tags, funnel values) */
+#panel-crm .kcount,#panel-crm .score-pill,#panel-crm .tag,#panel-crm .funnel-row .val,#panel-crm .detail-item b{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
 .crm-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow2)}
 .crm-panel>h4{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;margin:0 0 6px}
 .crm-panel p{color:var(--muted);margin:0}
