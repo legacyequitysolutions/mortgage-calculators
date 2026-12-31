@@ -1978,12 +1978,12 @@ button:disabled{opacity:.45;cursor:default}
         <div class="provider">
           <h3>Realcomp MLS <span class="badge" data-connect-badge="realcomp">Not connected</span></h3>
           <ol>
-            <li>Tap “Open Realcomp” — you&rsquo;ll leave the Hub for Realcomp&rsquo;s official sign-in.</li>
-            <li>Enter your own Realcomp agent ID and sign-in details <em>on Realcomp&rsquo;s site only</em>.</li>
+            <li>Tap “Open Realcomp” — on your phone it opens the MLS-Touch app (sign in there once and stay signed in); on a computer it opens Realcomp&rsquo;s official sign-in.</li>
+            <li>Enter your own Realcomp agent ID and sign-in details <em>only in the MLS-Touch app or on Realcomp&rsquo;s site</em> — select Michigan, then Realcomp, the first time you open the app.</li>
             <li>Return here and mark yourself connected so the team knows you&rsquo;re set up.</li>
           </ol>
           <div class="row">
-            <a class="btn" href="https://www.realcomponline.com" target="_blank" rel="noopener noreferrer">Open Realcomp ↗</a>
+            <button class="btn" type="button" data-mls-touch-open>Open Realcomp ↗</button>
             <button class="btn ghost" type="button" data-connect-toggle="realcomp">Mark connected</button>
           </div>
           <p class="hint" style="margin-top:10px">Changed your Realcomp sign-in? Reconnect by opening Realcomp above and signing in again there.</p>
@@ -6082,7 +6082,19 @@ bottomNav.innerHTML=BOTTOM.map(function(x){
  if(x[0]==='mls')return '<button type="button" data-mls="1" aria-label="Open MLS-Touch nearby listings">'+icon('listing',23)+'<span>MLS</span></button>';
  return '<button type="button" data-go="'+x[0]+'">'+icon(x[0],23)+'<span>'+x[1]+'</span></button>';
 }).join('')+'<button type="button" data-more="1" aria-haspopup="dialog">'+icon('units',23)+'<span>More</span></button>';
-bottomNav.querySelector('[data-mls]').addEventListener('click',function(){if(window.__lsOpenMlsTouch)window.__lsOpenMlsTouch();else window.open('https://www.realcomponline.com','_blank','noopener');});
+/* MLS launcher defined here (not only at end of file) so a tap during page load still opens the app, never the Realcomp login page. Phone: installed MLS-Touch app; desktop: Realcomp web. */
+window.__lsOpenMlsTouch=function(){
+  var ua=navigator.userAgent||"";
+  if(/Android/i.test(ua)){
+    window.location.href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mls_touch;S.browser_fallback_url="+encodeURIComponent("https://play.google.com/store/apps/details?id=com.mls_touch")+";end";
+  }else if(/iPhone|iPad|iPod/i.test(ua)){
+    window.open("https://apps.apple.com/us/app/mls-touch/id429788428","_blank","noopener");
+  }else{
+    window.open("https://www.realcomponline.com","_blank","noopener");
+  }
+};
+document.querySelectorAll("[data-mls-touch-open]").forEach(function(b){if(!b.dataset.mlsWired){b.dataset.mlsWired="1";b.addEventListener("click",window.__lsOpenMlsTouch);}});
+bottomNav.querySelector('[data-mls]').addEventListener('click',function(){window.__lsOpenMlsTouch();});
 var moreSheet=document.getElementById('moreSheet');
 var MORE_ORDER=['dashboard','broker','record','company','offering','marketing','listing','university','deals','documents','pay','sops','hr','help','crm']; /* matches desktop sidebar order; bottom nav Home/CRM/Record/MLS/More unchanged */
 document.getElementById('moreGrid').innerHTML=MORE_ORDER.map(function(id){return SECTIONS.filter(function(s){return s.id===id;})[0];}).filter(Boolean).map(function(s){
@@ -7152,7 +7164,7 @@ if(baPanel&&!baPanel.querySelector('[data-access-governance]')){var c=document.c
   function openMlsTouch(){
     var ua=navigator.userAgent||"";
     if(/Android/i.test(ua)){
-      window.location.href="intent://launch#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mls_touch;S.browser_fallback_url="+encodeURIComponent(PLAY)+";end";
+      window.location.href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.mls_touch;S.browser_fallback_url="+encodeURIComponent(PLAY)+";end";
     }else if(/iPhone|iPad|iPod/i.test(ua)){
       window.open(APPLE,"_blank","noopener");
     }else{
@@ -7161,7 +7173,7 @@ if(baPanel&&!baPanel.querySelector('[data-access-governance]')){var c=document.c
   }
   window.__lsOpenMlsTouch=openMlsTouch;
   document.querySelectorAll("[data-mls-touch-open]").forEach(function(b){
-    b.addEventListener("click",openMlsTouch);
+    if(!b.dataset.mlsWired){b.dataset.mlsWired="1";b.addEventListener("click",openMlsTouch);}
   });
   var input=document.querySelector("[data-mls-share-link]");
   var note=document.querySelector("[data-mls-share-note]");
