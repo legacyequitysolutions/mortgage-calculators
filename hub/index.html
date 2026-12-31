@@ -1584,11 +1584,17 @@ button:disabled{opacity:.45;cursor:default}
     <!-- Calendar -->
     <article class="card span5">
       <h2>Calendar</h2>
-      <p class="hint">Preview layout — live sync with your personal calendar under your company Gmail account connects with Google Workspace; your day and what&rsquo;s upcoming will show here in real time once connected. Company events are automatically listed there; reject or manually remove an event if you don&rsquo;t want it on your calendar. Realcomp/ShowingTime appointment notices from your company email are also added automatically for safety tracking (SOP 18).</p>
-      <div class="cal-visual" data-cal-visual aria-label="Your personal calendar under your company Gmail account (preview — live sync pending Workspace connection)">
-        <div class="cal-head"><b data-cal-month>—</b><span>Your calendar · company Gmail account · preview — sync pending</span></div>
+      <p class="hint"><b>Sample integrated calendar</b> — this shows how your booking-link consultations and Realcomp/ShowingTime appointments will appear together here once Google Workspace calendar sync is connected. Sample entries below are examples, not live appointments. Company events are automatically listed on your personal calendar under your company Gmail account; reject or manually remove an event if you don&rsquo;t want it there. Realcomp/ShowingTime appointment notices from your company email are added automatically for safety tracking (SOP 18).</p>
+      <div class="cal-visual" data-cal-visual aria-label="Sample integrated calendar: booking-link consultations plus Realcomp and ShowingTime appointments (live sync pending Workspace connection)">
+        <div class="cal-head"><b data-cal-month>—</b><span>Sample integrated view · bookings + Realcomp/ShowingTime · live sync pending</span></div>
         <div class="cal-grid" data-cal-grid></div>
-        <p class="cal-upcoming"><b>Today &amp; upcoming:</b> <span data-cal-upcoming>once Workspace calendar sync is connected, your appointments for today and the days ahead appear here.</span></p>
+        <p class="cal-upcoming"><b>Today &amp; upcoming (sample):</b></p>
+        <ul class="clean" data-cal-sample style="margin:6px 0 2px">
+          <li><b data-sample-date="0">Today</b> · 10:00 AM — Consultation booked through your booking link <span class="hint">(sample)</span></li>
+          <li><b data-sample-date="1">Tomorrow</b> · 1:30 PM — Showing confirmed via Realcomp/ShowingTime <span class="hint">(sample)</span></li>
+          <li><b data-sample-date="3">In 3 days</b> · 11:00 AM — Brokerage mastermind on your company calendar <span class="hint">(sample)</span></li>
+        </ul>
+        <p class="hint" style="margin-top:6px">Once Workspace sync is connected, these sample entries are replaced by your real bookings and Realcomp/ShowingTime appointments.</p>
       </div>
       <div data-calendar>
         <div class="item"><div class="datebox"><b data-cal-day>—</b><span data-cal-mon>—</span></div>
@@ -1596,7 +1602,18 @@ button:disabled{opacity:.45;cursor:default}
         <div class="item"><div class="datebox"><b>+</b><span>Add</span></div>
           <div><h3>Add an Appointment to Your Calendar</h3><p><a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fr%2Feventedit" target="_blank" rel="noopener noreferrer">Add an appointment to your calendar ↗</a></p></div></div>
         <div class="item"><div class="datebox"><b>↗</b><span>Share</span></div>
-          <div><h3>Share Booking Link With Clients</h3><p><a id="shareBookingLink" href="https://calendar.app.google/4AA1ZqRJ4LdUU5739" target="_blank" rel="noopener noreferrer" aria-label="Share Booking Link With Clients">Share booking link with clients ↗</a></p></div></div>
+          <div style="flex:1;min-width:0"><h3>Share Booking Link With Clients</h3>
+          <p class="hint" style="margin:4px 0 8px">Your booking link — shown here so you can see exactly what you are sharing:</p>
+          <label for="bookingLinkUrl" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Your booking link</label>
+          <input id="bookingLinkUrl" type="text" readonly value="https://calendar.app.google/4AA1ZqRJ4LdUU5739" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line,#C9CCD4);border-radius:10px;font:inherit;font-size:14px;word-break:break-all" onclick="this.select()">
+          <div class="btn-row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            <button class="btn small" type="button" id="shareBookingLink">Share link</button>
+            <button class="btn ghost small" type="button" id="copyBookingLink">Copy link</button>
+            <a class="btn ghost small" id="textBookingLink" href="sms:?&amp;body=Book%20a%20consultation%20with%20Legacy%20Solutions%20Realty%3A%20https%3A%2F%2Fcalendar.app.google%2F4AA1ZqRJ4LdUU5739">Text (SMS)</a>
+            <a class="btn ghost small" id="emailBookingLink" href="mailto:?subject=Book%20a%20consultation%20%E2%80%94%20Legacy%20Solutions%20Realty&amp;body=Book%20a%20consultation%20with%20Legacy%20Solutions%20Realty%3A%20https%3A%2F%2Fcalendar.app.google%2F4AA1ZqRJ4LdUU5739">Email</a>
+            <a class="btn ghost small" href="https://calendar.app.google/4AA1ZqRJ4LdUU5739" target="_blank" rel="noopener noreferrer">Open booking calendar ↗</a>
+          </div>
+          <p class="hint" id="bookingLinkStatus" role="status" aria-live="polite" style="margin-top:8px"></p></div></div>
       </div>
     </article>
 
@@ -6659,44 +6676,42 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!c.hidden){
 @media(max-width:640px){.ls-hub2 .who .avatar{width:96px;height:96px}.ls-hub2 .record-high-btn{width:100%;justify-content:center}}
 </style>
 <script>
-/* Share Booking Link With Clients: native share sheet, fallback copy/email/SMS/open */
+/* Share Booking Link With Clients: visible link + direct Share/Copy/Text/Email/Open.
+   No modal dependency (previous version failed: openModal was not reachable from this script). */
 (function(){
  var BOOKING_URL='https://calendar.app.google/4AA1ZqRJ4LdUU5739';
  var SHARE_TEXT='Book a consultation with Legacy Solutions Realty: '+BOOKING_URL;
- var link=document.getElementById('shareBookingLink');
- if(!link)return;
- function fallback(){
-  var mail='mailto:?subject='+encodeURIComponent('Book a consultation — Legacy Solutions Realty')+'&body='+encodeURIComponent(SHARE_TEXT);
-  var sms='sms:?&body='+encodeURIComponent(SHARE_TEXT);
-  var html='<div class="close-row"><div><div class="eyebrow">Legacy Solutions Realty</div><h3 id="modalTitle">Share Booking Link With Clients</h3></div>'+
-   '<button class="xbtn" type="button" aria-label="Close" id="shareBookingClose">×</button></div>'+
-   '<div class="pres-body"><p style="word-break:break-all">'+BOOKING_URL+'</p>'+
-   '<div class="btn-row"><button class="btn" type="button" id="shareBookingCopy">Copy link</button>'+
-   '<a class="btn ghost" href="'+mail+'">Email</a>'+
-   '<a class="btn ghost" href="'+sms+'">Text (SMS)</a>'+
-   '<a class="btn ghost" href="'+BOOKING_URL+'" target="_blank" rel="noopener noreferrer">Open booking calendar</a></div></div>';
-  if(typeof openModal==='function'){openModal(html,false);}
-  else{window.location.href=mail;return;}
-  var close=document.getElementById('shareBookingClose');
-  if(close)close.addEventListener('click',function(){if(typeof closeModal==='function')closeModal();});
-  var copy=document.getElementById('shareBookingCopy');
-  if(copy)copy.addEventListener('click',function(){
-   function done(){copy.textContent='Copied ✓';if(typeof showToast==='function')showToast('Booking link copied — paste it into a text or email to your client.');}
-   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(BOOKING_URL).then(done,function(){copy.textContent='Copy blocked — long-press the link above';});}
-   else{var ta=document.createElement('textarea');ta.value=BOOKING_URL;document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');done();}catch(e){copy.textContent='Copy blocked — long-press the link above';}
-    ta.remove();}
-  });
- }
- link.addEventListener('click',function(e){
-  e.preventDefault();
-  if(navigator.share){
-   navigator.share({title:'Book a consultation — Legacy Solutions Realty',text:SHARE_TEXT,url:BOOKING_URL}).catch(function(err){
-    if(err&&err.name==='AbortError')return;
-    fallback();
+ var status=document.getElementById('bookingLinkStatus');
+ var input=document.getElementById('bookingLinkUrl');
+ function say(msg){if(status)status.textContent=msg;}
+ function copyLink(){
+  function done(){say('Booking link copied — paste it into a text or email to your client.');}
+  function manual(){if(input){input.focus();input.select();}say('Copy was blocked — the link above is selected; press Copy, or long-press it.');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(BOOKING_URL).then(done,function(){
+    if(input){input.focus();input.select();try{document.execCommand('copy')?done():manual();}catch(e){manual();}}else manual();
    });
-  }else{fallback();}
+  }else if(input){input.focus();input.select();try{document.execCommand('copy')?done():manual();}catch(e){manual();}}
+  else manual();
+ }
+ var shareBtn=document.getElementById('shareBookingLink');
+ if(shareBtn)shareBtn.addEventListener('click',function(){
+  if(navigator.share){
+   navigator.share({title:'Book a consultation — Legacy Solutions Realty',text:SHARE_TEXT,url:BOOKING_URL})
+    .then(function(){say('Booking link shared.');})
+    .catch(function(err){if(err&&err.name==='AbortError'){say('Share cancelled — your link is shown above whenever you are ready.');return;}copyLink();});
+  }else{copyLink();}
  });
+ var copyBtn=document.getElementById('copyBookingLink');
+ if(copyBtn)copyBtn.addEventListener('click',copyLink);
+ /* Sample integrated calendar: fill relative sample dates */
+ var nodes=document.querySelectorAll('[data-sample-date]');
+ for(var i=0;i<nodes.length;i++){
+  var off=parseInt(nodes[i].getAttribute('data-sample-date'),10)||0;
+  var d=new Date();d.setDate(d.getDate()+off);
+  var label=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  nodes[i].textContent=(off===0?'Today · ':off===1?'Tomorrow · ':'')+label;
+ }
 })();
 </script>
 <style id="help-center-css">
