@@ -973,29 +973,15 @@ body.legacy-cookie-visible #legacyChatPrompt,body.legacy-cookie-visible #legacyC
 <button type="button" id="legacyChatBtn" aria-label="Chat with Legacy" title="Chat with Legacy" aria-haspopup="dialog" aria-expanded="false" onclick="toggleLegacyChat()"><span class="lc-icon" aria-hidden="true">💬</span><span class="lc-label">Chat with<br>Legacy</span></button>
 <div id="legacyChatPrompt" role="status">
  <button type="button" class="lc-x" aria-label="Dismiss chat invitation" onclick="dismissLegacyPrompt()">×</button>
- <strong>Questions about buying, selling, or financing?</strong><br>Chat with Legacy — we’ll point you in the right direction.
+ <strong>Questions about buying, refinancing, or investing?</strong><br>Chat with Legacy Equity Solutions, by NEXA Lending — tap through a few choices and we’ll guide you.
  <br><button type="button" onclick="dismissLegacyPrompt();toggleLegacyChat(true)">Start chat</button>
 </div>
-<div id="legacyChatPanel" role="dialog" aria-modal="false" aria-label="Chat with Legacy Solutions">
- <div class="lc-head"><strong>Chat with Legacy</strong><p>Legacy Equity Solutions · Legacy Equity Solutions, Powered by NEXA Lending</p></div>
+<div id="legacyChatPanel" role="dialog" aria-modal="false" aria-label="Chat with Legacy Equity Solutions, by NEXA Lending">
+ <div class="lc-head"><strong>Chat with Legacy Equity Solutions, by NEXA Lending</strong><p>Legacy Equity Solutions, by NEXA Lending</p></div>
  <div class="lc-body">
-  <div class="lc-msg">Welcome to Legacy Solutions. I’m an automated assistant — not a licensed agent — here to help you get started and connect you with Nina Henderson-Myers’ team. What brings you in today?</div>
-  <div class="lc-opts" id="lcOpts">
-   <button type="button" onclick="lcPick(this,'Buy')">Buy</button>
-   <button type="button" onclick="lcPick(this,'Sell')">Sell</button>
-   <button type="button" onclick="lcPick(this,'Invest')">Invest</button>
-   <button type="button" onclick="lcPick(this,'Mortgage')">Mortgage</button>
-   <button type="button" onclick="lcPick(this,'Book consultation')">Book consultation</button>
-  </div>
-  <div class="lc-msg" id="lcReply" style="display:none"></div>
-  <label for="lcText">Your message</label>
-  <textarea id="lcText" rows="3" placeholder="Tell us what you’re looking for, your timeline, or your question…"></textarea>
-  <label for="lcName">Name (optional)</label><input id="lcName" autocomplete="name">
-  <label for="lcEmail">Email (optional)</label><input id="lcEmail" type="email" autocomplete="email">
-  <label for="lcPhone">Phone (optional)</label><input id="lcPhone" type="tel" autocomplete="tel">
-  <button type="button" class="lc-send" onclick="lcSend()">Send to Legacy Solutions</button>
-  <a class="lc-book" href="https://calendar.app.google/4AA1ZqRJ4LdUU5739" target="_blank" rel="noopener">Book a free consultation →</a>
-  <p class="lc-note">Automated assistant for general information only. No rate quotes, approval promises, or credit-score predictions are made here; mortgage options are reviewed personally by a licensed Mortgage Loan Originator (Nina Henderson-Myers, NMLS #2092195; company NMLS #1660690). Please don’t send Social Security numbers, full account numbers, or documents in chat. Equal Housing Opportunity.</p>
+  <div class="lc-msg">Welcome to Legacy Equity Solutions, by NEXA Lending. I’m an automated assistant — not a licensed Mortgage Loan Originator. Tap through a few choices and I’ll guide you to the right lending next step. Are you looking to buy, refinance, or invest?</div>
+  <div class="lc-opts" id="lcOpts"> <button type="button">Buy a home</button> <button type="button">Refinance</button> <button type="button">Invest in property</button> <button type="button">Access home equity</button> <button type="button">Not sure yet</button> </div>
+  <div class="lc-msg" id="lcReply" style="display:none"></div> <p class="lc-note">Automated assistant for general information only. No rate quotes or approval promises are made here; options are reviewed personally by Nina Henderson-Myers, Mortgage Loan Originator, NMLS #2092195; company NMLS #1660690. Please don’t send Social Security numbers, full account numbers, or documents in chat. Equal Housing Opportunity. Equal Opportunity Lending.</p> 
  </div>
 </div>
 <div id="legacyCookie" role="region" aria-label="Cookie notice">
@@ -1059,5 +1045,72 @@ window.legacyApplyCookiePrefs=function(prefs){/* GA4 G-DT3GEXTLC3 consent-gated:
 if(!saved){var gpc=(navigator.globalPrivacyControl===true);if(gpc){legacyCookieSave(false,false);}else{document.getElementById('legacyCookie').style.display='block';legacyCookieSync();}}
 else{try{window.legacyApplyCookiePrefs(JSON.parse(saved));}catch(e){}}
 (function legacyPromptTimer(){setTimeout(function(){try{if(sessionStorage.getItem('legacyChatPromptDismissed'))return;}catch(e){}if(document.body.classList.contains('legacy-cookie-visible')||!document.getElementById('legacyChatBtn').classList.contains('legacy-chat-visible')){legacyPromptTimer();return;}var p=document.getElementById('legacyChatPanel');if(p.style.display!=='block');},20000);})();})();
+</script>
+
+<script id="legacy-guided-chat-2026-12-30">
+(function(){
+var C={"brand": "Legacy Equity Solutions, by NEXA Lending", "prompt": "Questions about buying, refinancing, or investing?", "welcome": "Welcome to Legacy Equity Solutions, by NEXA Lending. I’m an automated assistant — not a licensed Mortgage Loan Originator. Tap through a few choices and I’ll guide you to the right lending next step.", "q1": "Are you looking to buy, refinance, or invest?", "intents": ["Buy a home", "Refinance", "Invest in property", "Access home equity", "Not sure yet"], "situation": {"Buy a home": ["First home", "Next home", "Not pre-approved yet", "Already under contract"], "Refinance": ["Lower my payment", "Shorten my term", "Cash-out refinance", "Remove mortgage insurance"], "Invest in property": ["Rental property", "Multi-family", "DSCR / investor loan", "Portfolio growth"], "Access home equity": ["HELOC", "Home equity loan", "Cash-out refinance", "Comparing options"], "Not sure yet": ["Understanding affordability", "Comparing loan types", "Preparing to apply", "General questions"]}, "q2": "Which best describes your goal?", "q3": "When are you hoping to move forward?", "timeline": ["As soon as possible", "1–3 months", "3–6 months", "Just researching"], "q4": "What would help most right now?", "priority": ["Knowing what I can afford", "Understanding loan options", "Preparing documents", "Estimating payment / cash to close", "Talking through my situation"], "guides": {"Buy a home": ["Mortgage-Ready Credit Planner", "guides/mortgage-ready-credit-planner/"], "Refinance": ["Mortgage Calculator & Payment Planner", "calculator/"], "Invest in property": ["Real Estate Investing Guide", "guides/real-estate-investing/"], "Access home equity": ["Mortgage Calculator & Payment Planner", "calculator/"], "Not sure yet": ["Mortgage-Ready Credit Planner", "guides/mortgage-ready-credit-planner/"]}, "note": "Automated assistant for general information only. No rate quotes or approval promises are made here; options are reviewed personally by Nina Henderson-Myers, Mortgage Loan Originator, NMLS #2092195; company NMLS #1660690. Please don’t send Social Security numbers, full account numbers, or documents in chat. Equal Housing Opportunity. Equal Opportunity Lending.", "book": "Book a mortgage consultation", "apply": "https://app.bevri.ai/apply/2092195"},BOOK="https://calendar.app.google/4AA1ZqRJ4LdUU5739",PREFIX="../";
+var btn=document.getElementById('legacyChatBtn'),panel=document.getElementById('legacyChatPanel'),prompt=document.getElementById('legacyChatPrompt');
+if(!btn||!panel)return;
+btn.setAttribute('aria-label','Chat with '+C.brand);btn.title='Chat with '+C.brand;
+panel.setAttribute('aria-label','Chat with '+C.brand);
+if(prompt){var s=prompt.querySelector('strong');if(s)s.textContent=C.prompt;prompt.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.indexOf('Chat with Legacy')>-1)n.textContent=' Chat with '+C.brand+' — tap through a few choices and we’ll guide you. ';});}
+var head=panel.querySelector('.lc-head');if(head){var st=head.querySelector('strong');if(st)st.textContent='Chat with '+C.brand;var p=head.querySelector('p');if(p)p.textContent=C.brand;}
+var body=panel.querySelector('.lc-body');if(!body)return;
+var answers=[],step=0;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function steps(){var intent=answers[0]||C.intents[0];return [
+ {q:C.q1,opts:C.intents},{q:C.q2,opts:C.situation[intent]||[]},{q:C.q3,opts:C.timeline},{q:C.q4,opts:C.priority}];}
+function render(){
+ var all=steps();
+ if(step<all.length){
+  var cur=all[step];
+  body.innerHTML='<div class="lc-msg">'+(step===0?esc(C.welcome)+'<br><br>':'')+'<strong>'+esc(cur.q)+'</strong></div>'
+  +'<p class="lc-note" aria-live="polite">Step '+(step+1)+' of '+all.length+' — just tap an answer.</p>'
+  +'<div class="lc-opts" id="lcOpts">'+cur.opts.map(function(o){return '<button type="button" data-opt="'+esc(o)+'">'+esc(o)+'</button>';}).join('')+'</div>'
+  +(step>0?'<button type="button" class="lc-book" id="lcBack" style="width:100%;background:#fff;cursor:pointer">← Back</button>':'')
+  +'<p class="lc-note">'+esc(C.note)+'</p>';
+  body.querySelectorAll('[data-opt]').forEach(function(b){b.onclick=function(){answers[step]=b.getAttribute('data-opt');answers=answers.slice(0,step+1);step++;render();body.scrollTop=0;};});
+  var back=document.getElementById('lcBack');if(back)back.onclick=function(){step--;render();};
+  return;
+ }
+ var guide=(answers[1]==='Moving up / downsizing')?["Legacy Guides Library","guides/"]:(C.guides[answers[0]]||["Legacy Guides Library","guides/"]),guideUrl=PREFIX+guide[1];
+ var why='Because you chose “'+answers[0]+'” ('+answers[1]+'), your timeline is “'+answers[2]+',” and your priority is “'+answers[3]+',” the best next step is the '+guide[0]+' plus a short consultation so Nina’s team can tailor the plan to you — no guessing, and no need to type your whole story here.';
+ body.innerHTML='<div class="lc-msg"><strong>Here’s what I recommend — and why:</strong><br>'+esc(why)+'</div>'
+ +'<a class="lc-book" href="'+guideUrl+'" target="_blank" rel="noopener">Open the '+esc(guide[0])+' →</a>'
+ +'<label for="lcGuideEmail">Email me the guide + helpful Legacy updates</label><input id="lcGuideEmail" type="email" autocomplete="email" placeholder="you@example.com">'
+ +'<label style="font-weight:400"><input id="lcConsent" type="checkbox" style="width:auto"> Yes, email me this guide and occasional Legacy updates. I can unsubscribe anytime.</label>'
+ +'<button type="button" class="lc-send" id="lcGuideSend">Sign me up &amp; send the guide</button>'
+ +'<a class="lc-book" href="'+BOOK+'" target="_blank" rel="noopener" style="margin-top:10px">'+esc(C.book)+' →</a>'
+ +(C.apply?'<a class="lc-book" href="'+C.apply+'" target="_blank" rel="noopener" style="margin-top:10px">Apply for a mortgage →</a>':'')
+ +'<label for="lcName">Name (optional)</label><input id="lcName" autocomplete="name">'
+ +'<label for="lcPhone">Phone (optional)</label><input id="lcPhone" type="tel" autocomplete="tel">'
+ +'<button type="button" class="lc-send" id="lcAnswersSend">Send my answers to '+esc(C.brand)+'</button>'
+ +'<button type="button" class="lc-book" id="lcRestart" style="width:100%;background:#fff;cursor:pointer;margin-top:10px">Start over</button>'
+ +'<p class="lc-note" id="lcStatus" aria-live="polite"></p><p class="lc-note">'+esc(C.note)+'</p>';
+ function mail(subject,extra){
+  var lines=['Chat: '+C.brand,'Goal: '+answers[0],'Situation: '+answers[1],'Timeline: '+answers[2],'Priority: '+answers[3],'Guide: '+guide[0]].concat(extra||[]);
+  window.location.href='mailto:info@legacysolutionshq.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));}
+ document.getElementById('lcGuideSend').onclick=function(){
+  var email=document.getElementById('lcGuideEmail').value.trim(),ok=document.getElementById('lcConsent').checked,st=document.getElementById('lcStatus');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.textContent='Please enter a valid email so we can send the guide.';return;}
+  if(!ok){st.textContent='Please check the consent box so we have permission to email you.';return;}
+  window.open(guideUrl,'_blank','noopener');
+  mail('Guide signup - '+guide[0]+' - '+C.brand,['Email: '+email,'Email consent: Yes — guide + occasional Legacy updates']);
+  st.textContent='Your guide opened in a new tab. Your email app will open to confirm signup — tap Send there to complete it.';};
+ document.getElementById('lcAnswersSend').onclick=function(){
+  var name=document.getElementById('lcName').value.trim(),phone=document.getElementById('lcPhone').value.trim(),email=document.getElementById('lcGuideEmail').value.trim();
+  if(email&&!document.getElementById('lcConsent').checked){document.getElementById('lcStatus').textContent='Please check the consent box if you include your email, or clear the email field to send without it.';return;}mail('Website chat - '+C.brand+' - '+answers[0],['Name: '+(name||'(not provided)'),'Email: '+(email||'(not provided)'),'Phone: '+(phone||'(not provided)')]);};
+ document.getElementById('lcRestart').onclick=function(){answers=[];step=0;render();body.scrollTop=0;};
+}
+render();
+// Reveal bubble past hero (or after scroll), close/Escape, prompt
+window.toggleLegacyChat=function(open){var show=(open===true)?true:(open===false)?false:(panel.style.display!=='block'&&panel.style.display!=='flex');panel.style.display=show?'block':'none';panel.setAttribute('aria-hidden',show?'false':'true');btn.setAttribute('aria-expanded',show?'true':'false');if(show&&prompt)prompt.style.setProperty('display','none','important');};
+if(head&&!head.querySelector('.lc-close')){var cb=document.createElement('button');cb.type='button';cb.className='lc-close';cb.setAttribute('aria-label','Close chat');cb.innerHTML='&times;';cb.style.cssText='position:absolute;right:10px;top:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:26px;cursor:pointer';head.style.position='relative';cb.onclick=function(){toggleLegacyChat(false);};head.appendChild(cb);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')toggleLegacyChat(false);});
+function reveal(){var hero=document.querySelector('.hero,.bhero');var past=hero?(hero.getBoundingClientRect().bottom<=80):((window.scrollY||0)>400);btn.classList.toggle('legacy-chat-visible',!!past);if(!past&&prompt)prompt.style.setProperty('display','none','important');}
+window.addEventListener('scroll',reveal,{passive:true});window.addEventListener('resize',reveal);reveal();
+window.dismissLegacyPrompt=function(){if(prompt)prompt.style.setProperty('display','none','important');try{sessionStorage.setItem('legacyChatPromptDismissed','1');}catch(e){}};var _pt=setInterval(function(){try{if(sessionStorage.getItem('legacyChatPromptDismissed')){clearInterval(_pt);return;}}catch(e){}if(prompt&&btn.classList.contains('legacy-chat-visible')&&panel.style.display!=='block'&&panel.style.display!=='flex'&&!document.body.classList.contains('legacy-cookie-visible')){prompt.style.setProperty('display','block','important');clearInterval(_pt);}},5000);setTimeout(function(){clearInterval(_pt);},180000);
+})();
 </script>
 </body></html>
