@@ -1146,12 +1146,14 @@ function render(){
   return;
  }
  var guide=(answers[1]==='Moving up / downsizing')?["Legacy Guides Library","guides/"]:(C.guides[answers[0]]||["Legacy Guides Library","guides/"]),guideUrl=PREFIX+guide[1];
- var why='Because you chose “'+answers[0]+'” ('+answers[1]+'), your timeline is “'+answers[2]+',” and your priority is “'+answers[3]+',” the best next step is the '+guide[0]+' plus a short consultation so our team can tailor the plan to you — no guessing, and no need to type your whole story here.';
+ var why='Based on “'+answers[0]+'” and your timeline (“'+answers[2]+'”), start with the '+guide[0]+' plus a short consultation so our team can tailor the plan to you.';
  var PDFS={'guides/first-time-buyer/':'legacy-7608b9d6f43860e624ce14420cd309b1.pdf','guides/home-seller/':'legacy-60236a13edfd1d035eb6fb37de0541ff.pdf','guides/real-estate-investing/':'legacy-34cfa7c47a4e8e630ac8dd1a5d0a4e89.pdf','guides/mortgage-ready-credit-planner/':'legacy-d5cdf734feea9a6894ffb85af5d47d00.pdf','guides/credit-dispute-packet/':'legacy-3997c90ef548828e303ed20cc158c85f.pdf','guides/building-business-credit/':'legacy-9bf2a325374e57b5db12688eb8edd296.pdf'};
  var pdfFile=PDFS[guide[1]]||'',guideSlug=guide[1].replace(/^guides\//,'').replace(/\/$/,'');
  var resourceUrl=pdfFile?('https://legacysolutionshq.com/guides/files/'+pdfFile):('https://legacysolutionshq.com/'+guide[1]);
  var nextUrl=pdfFile?('https://legacysolutionshq.com/guides/thank-you/?guide='+guideSlug):resourceUrl;
- var autoText='Thank you — here is your copy of the '+guide[0]+' from Legacy Solutions: '+resourceUrl+' It is for your personal, educational use. Questions, or ready to talk through your next step? Call (248) 993-1707 or book a consultation: https://calendar.app.google/4AA1ZqRJ4LdUU5739 Nina Henderson-Myers, Real Estate Broker and Mortgage Loan Originator, NMLS #2092195. Equal Housing Opportunity. Equal Opportunity Lending.';
+ var lcSig=C.brand.indexOf('Equity')>-1?'Nina Henderson-Myers, Mortgage Loan Originator, Legacy Equity Solutions, Powered by NEXA Lending. NMLS #2092195; Company NMLS #1660690. Equal Housing Opportunity. Equal Opportunity Lending. Reply to: nhendersonmyers@nexalending.com':(C.brand.indexOf('Credit')>-1?'Nina Henderson-Myers, Certified Credit Specialist and Real Estate Broker, Legacy Credit Solutions. Equal Housing Opportunity. Equal Opportunity Lending. Reply to: credit@legacysolutionshq.com':(C.brand.indexOf('Property')>-1?'Nina Henderson-Myers, Real Estate Broker, Legacy Property Solutions / Legacy Solutions Realty. MI Broker License #6505431119. Equal Housing Opportunity. Equal Opportunity Lending. Reply to: info@legacysolutionsre.com':'Nina Henderson-Myers, Real Estate Broker, Legacy Solutions Realty. MI Broker License #6505431119. Equal Housing Opportunity. Equal Opportunity Lending. Reply to: info@legacysolutionsre.com'));
+ var lcCta=answers[0]==='Sell my home'?'Ready to sell? Schedule your listing consultation':(answers[0]==='Buy a home'&&C.brand.indexOf('Equity')>-1?'Schedule a pre-approval appointment — you may be able to get pre-approved now and prepare with a plan':(answers[0]==='Buy a home'?'Schedule a buyer consultation to plan your purchase and pre-approval':(answers[0]==='Refinance'?'Schedule a loan review':(C.brand.indexOf('Credit')>-1?'Book your free credit evaluation':(C.brand.indexOf('Property')>-1?'Schedule a property consultation':'Book a consultation')))));
+ var autoText='Thank you — here is your copy of the '+guide[0]+' from '+C.brand+': '+resourceUrl+' It is for your personal, educational use. '+lcCta+': https://calendar.app.google/4AA1ZqRJ4LdUU5739 or call (248) 993-1707. '+lcSig;
  var lcThird=C.apply?['Apply for a mortgage',C.apply]:(C.brand.indexOf('Realty')>-1?['Search Metro Detroit homes',PREFIX+'real-estate/#idx-search-section']:(C.brand.indexOf('Credit')>-1?['See how credit optimization works',PREFIX+'credit/#how']:['Search acquisitions & lease listings',PREFIX+'property-management/#pm-search']));
  body.innerHTML='<div class="lc-msg"><strong>Here’s what I recommend — and why:</strong><br>'+esc(why)+'</div>'
  +'<form id="lcGuideForm" action="https://formsubmit.co/d1eb2b966197b46c2ef5428930d9c601" method="POST">'
@@ -1161,6 +1163,7 @@ function render(){
  +'<input type="hidden" name="_autoresponse" value="'+esc(autoText)+'">'
  +'<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">'
  +'<input type="hidden" name="guide" value="'+esc(guide[0])+'">'
+ +'<input type="hidden" name="sender_email" value="'+esc(C.brand.indexOf('Equity')>-1?'nhendersonmyers@nexalending.com':(C.brand.indexOf('Credit')>-1?'credit@legacysolutionshq.com':'info@legacysolutionsre.com'))+'"><input type="hidden" name="email_signature" value="'+esc(lcSig)+'">'
  +'<input type="hidden" name="source_page" value="'+esc('Website chat — '+C.brand)+'">'
  +'<input type="hidden" name="drip_enrollment" value="'+esc('Guide drip — '+guide[0]+' — '+C.brand)+'">'
  +'<input type="hidden" name="email_consent_wording" value="Yes, send me occasional Legacy updates and guides by email and text. I give Legacy Equity Solutions permission to text or email me about my request. Message/data rates may apply. Reply STOP to opt out, HELP for help. Consent is not required to buy, sell, or receive services.">'
@@ -1245,4 +1248,4 @@ window.dismissLegacyPrompt=function(){if(prompt)prompt.style.setProperty('displa
  cookieState();
 })();
 </script>
-</body></html>
+<style id="legacy-chat-always-visible">#legacyChatBtn{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}</style></body></html>
