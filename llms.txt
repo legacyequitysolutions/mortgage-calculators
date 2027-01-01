@@ -65,3 +65,4 @@ Book a consultation: https://calendar.app.google/4AA1ZqRJ4LdUU5739
 
 - Agent Hub: public recruiting overview for agents exploring Legacy Solutions Realty at https://legacysolutionshq.com/hub/ — agent workspace access is issued through onboarding and is not public.
 - Client Transaction and Communication Hub: client experience provided through onboarding (coming with agent onboarding; not a public live app) for transaction milestones, next steps, documents, guides, and direct communication.
+- Privacy Notice: https://legacysolutionshq.com/privacy/ — Meta Pixel is not currently installed or used on the website; optional analytics cookies load only with consent.
