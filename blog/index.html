@@ -439,4 +439,4 @@ document.querySelector('#lcBody form').addEventListener('submit',function(){docu
 function toggleLegacyChat(open){var p=document.getElementById('legacyChatPanel'),b=document.getElementById('legacyChatBtn');var show=(open===true)?true:(p.style.display!=='block');p.style.display=show?'block':'none';b.setAttribute('aria-expanded',show?'true':'false');if(show){dismissLegacyPrompt();if(!document.getElementById('lcBody').innerHTML)lcStart()}}
 function dismissLegacyPrompt(){document.getElementById('legacyChatPrompt').style.display='none';try{sessionStorage.setItem('legacyChatPromptDismissed','1')}catch(e){}}
 </script>
-</body></html>
+<style id="legacy-chat-always-visible">#legacyChatBtn{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}</style></body></html>
