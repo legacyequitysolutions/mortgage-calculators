@@ -9,6 +9,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 
 # AI search and answer engines are welcome to read and cite this site
 User-agent: GPTBot
@@ -20,6 +21,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /final30-
@@ -29,6 +31,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /final30-
@@ -38,6 +41,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: ClaudeBot
 Allow: /
 Disallow: /final30-
@@ -47,6 +51,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: anthropic-ai
 Allow: /
 Disallow: /final30-
@@ -56,6 +61,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: PerplexityBot
 Allow: /
 Disallow: /final30-
@@ -65,6 +71,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: Google-Extended
 Allow: /
 Disallow: /final30-
@@ -74,6 +81,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /final30-
@@ -83,6 +91,7 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 User-agent: CCBot
 Allow: /
 Disallow: /final30-
@@ -92,5 +101,6 @@ Disallow: /verify-
 Disallow: /QUIZINAR-SPEC
 Disallow: /*-SPEC
 Disallow: /*backup*
+Disallow: /guides/files/
 
 Sitemap: https://legacysolutionshq.com/sitemap.xml
