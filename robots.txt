@@ -4,6 +4,7 @@ Allow: /
 # Working-copy duplicates at the site root are not public pages
 Disallow: /final30-
 Disallow: /GATE-LOG
+Disallow: /quizinar/
 
 # AI search and answer engines are welcome to read and cite this site
 User-agent: GPTBot
