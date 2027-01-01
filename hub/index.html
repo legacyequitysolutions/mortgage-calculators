@@ -92,10 +92,15 @@ h2{font-size:40px;line-height:1.12;margin:0 0 16px;color:var(--blue)}
   .comp-row .what b{font-size:17.5px}
   .comp-row .amt b{font-size:24px}
 }
-.access-band{border:1.5px solid var(--silver);border-radius:14px;padding:26px;background:#fff;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.access-band div{flex:1 1 480px}
-.access-band h3{margin:0 0 8px;color:var(--blue);font-size:23px}
-.access-band p{margin:0;color:var(--muted)}
+.agent-login{border:1.5px solid var(--silver);border-top:6px solid var(--blue);border-radius:14px;padding:34px 36px 30px;background:#fff;max-width:520px;margin:24px auto 0;box-shadow:0 14px 36px rgba(0,28,134,.10)}
+.agent-login h3{margin:0 0 22px;color:var(--blue);font-size:27px;text-align:center}
+.agent-login label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin:0 0 7px}
+.agent-login input{display:block;width:100%;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:13px 15px;margin:0 0 18px}
+.agent-login input:focus{outline:3px solid #7d94e8;outline-offset:2px;border-color:var(--blue)}
+.agent-login button{width:100%;border:0;cursor:pointer;text-align:center}
+.agent-login button:focus-visible{outline:3px solid #7d94e8;outline-offset:3px}
+.agent-login .invalid{font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#a1121f;text-align:center;margin:18px 0 0}
+@media (max-width:640px){.agent-login{padding:28px 22px 24px}}
 .btn-blue{background:var(--blue);color:#fff}
 .btn-blue:hover{background:var(--blue-deep)}
 footer{background:var(--blue-deep);color:var(--silver-bright);padding:48px 0 40px;font-size:15px}
@@ -146,7 +151,7 @@ footer li{margin:0 0 9px}
       <a href="https://legacysolutionshq.com/guides/">Guides</a>
       <a href="https://legacysolutionshq.com/blog/">Blog</a>
     </nav>
-    <a class="pill" href="mailto:info@legacysolutionshq.com?subject=Agent%20Hub%20access">Agent access</a>
+    <a class="pill" href="#agent-login">Agent Login</a>
   </div>
 </header>
 
@@ -259,12 +264,16 @@ footer li{margin:0 0 9px}
           <p style="margin-top:18px"><a class="btn btn-blue" href="mailto:info@legacysolutionshq.com?subject=Agent%20Hub%20information%20request">Email for information</a></p>
         </article>
       </div>
-      <div class="access-band" style="margin-top:24px">
-        <div>
-          <h3>Already a Legacy agent?</h3>
-          <p>Agent Hub access is issued through onboarding. If you are a current agent and need access help, email us and we will get you set up.</p>
-        </div>
-        <a class="btn btn-blue" href="mailto:info@legacysolutionshq.com?subject=Agent%20Hub%20access">Request agent access</a>
+      <div class="agent-login" id="agent-login">
+        <h3>Agent Login</h3>
+        <form id="agent-login-entry" autocomplete="off" novalidate>
+          <label for="agent-username">Username</label>
+          <input id="agent-username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <label for="agent-password">Password</label>
+          <input id="agent-password" type="password" autocomplete="off">
+          <button class="btn btn-blue" type="submit">Log In</button>
+          <p class="invalid" id="agent-login-invalid" role="alert" aria-live="polite" hidden>Invalid entry.</p>
+        </form>
       </div>
       <p class="note">Explore the companies: <a href="https://legacysolutionshq.com/real-estate/">Real Estate</a> &middot; <a href="https://legacysolutionshq.com/mortgages/">Mortgages</a> &middot; <a href="https://legacysolutionshq.com/credit/">Credit</a> &middot; <a href="https://legacysolutionshq.com/property-management/">Property Management</a> &middot; <a href="https://legacysolutionshq.com/calculator/">Calculator</a> &middot; <a href="https://legacysolutionshq.com/guides/">Guides</a> &middot; <a href="https://legacysolutionshq.com/blog/">Blog</a></p>
     </div>
@@ -315,5 +324,13 @@ footer li{margin:0 0 9px}
     <p class="fine">&copy; 2027 Legacy Solutions Realty. All Rights Reserved.</p>
   </div>
 </footer>
+<script>
+document.getElementById('agent-login-entry').addEventListener('submit', function (event) {
+  event.preventDefault();
+  document.getElementById('agent-username').value = '';
+  document.getElementById('agent-password').value = '';
+  document.getElementById('agent-login-invalid').hidden = false;
+});
+</script>
 </body>
 </html>
