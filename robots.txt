@@ -1,7 +1,7 @@
 # Legacy Solutions Holdings — https://legacysolutionshq.com
 User-agent: *
 Allow: /
-# Working-copy duplicates at the site root are not public pages
+# Non-public paths
 Disallow: /final30-
 Disallow: /GATE-LOG
 Disallow: /quizinar/
@@ -9,21 +9,48 @@ Disallow: /quizinar/
 # AI search and answer engines are welcome to read and cite this site
 User-agent: GPTBot
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: ClaudeBot
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: anthropic-ai
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: PerplexityBot
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: Google-Extended
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 User-agent: CCBot
 Allow: /
+Disallow: /final30-
+Disallow: /GATE-LOG
+Disallow: /quizinar/
 
 Sitemap: https://legacysolutionshq.com/sitemap.xml
