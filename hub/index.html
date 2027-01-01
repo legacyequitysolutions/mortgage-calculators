@@ -77,6 +77,21 @@ h2{font-size:40px;line-height:1.12;margin:0 0 16px;color:var(--blue)}
 .comp .card p{color:var(--silver-bright)}
 .note{font-size:15.5px;color:var(--muted);margin-top:24px}
 .comp .note{color:var(--silver)}
+.comp-chart{background:#fff;color:var(--ink);border-radius:16px;padding:10px 30px;box-shadow:0 14px 36px rgba(0,10,50,.28);max-width:920px}
+.comp-row{display:flex;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.comp-row:last-child{border-bottom:0}
+.comp-row .what{flex:1 1 auto}
+.comp-row .what b{display:block;font-size:20px;color:var(--blue);line-height:1.25}
+.comp-row .what span{display:block;color:var(--muted);font-size:15.5px;margin-top:3px}
+.comp-row .amt{flex:0 0 auto;text-align:right;font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+.comp-row .amt b{display:block;font-size:30px;color:var(--blue);line-height:1.1}
+.comp-row .amt span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+@media (max-width:640px){
+  .comp-chart{padding:6px 20px}
+  .comp-row{gap:14px;padding:16px 0}
+  .comp-row .what b{font-size:17.5px}
+  .comp-row .amt b{font-size:24px}
+}
 .access-band{border:1.5px solid var(--silver);border-radius:14px;padding:26px;background:#fff;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .access-band div{flex:1 1 480px}
 .access-band h3{margin:0 0 8px;color:var(--blue);font-size:23px}
@@ -197,13 +212,29 @@ footer li{margin:0 0 9px}
     <div class="wrap">
       <p class="kicker">Competitive Compensation</p>
       <h2 id="comp-h">What you keep, plainly.</h2>
-      <p class="section-lede">Competitive compensation, explained in plain language during your career conversation — including special incentives to offset transaction fees after your 14th deal.</p>
-      <div class="grid grid-3">
-        <article class="card"><h3>Keep more of what you earn</h3><p>A structure built so producing agents keep the reward of their production, with the company system behind them.</p></article>
-        <article class="card"><h3>Special incentives after your 14th deal</h3><p>Special incentives to offset transaction fees after your 14th deal, explained during your consultation.</p></article>
-        <article class="card"><h3>No surprises</h3><p>Every term is walked through before you sign, and the full terms live in the independent contractor contract.</p></article>
+      <p class="section-lede">Competitive compensation, in plain numbers — a structure built so producing agents keep the reward of their production, with the company system behind them.</p>
+      <div class="comp-chart" role="table" aria-label="Competitive Compensation chart">
+        <div class="comp-row" role="row">
+          <div class="what" role="cell"><b>Your transaction fee</b><span>Paid by you.</span></div>
+          <div class="amt" role="cell"><b>$300</b><span>per deal</span></div>
+        </div>
+        <div class="comp-row" role="row">
+          <div class="what" role="cell"><b>Special incentives to offset transaction fees after your 14th deal</b><span>Explained during your consultation.</span></div>
+        </div>
+        <div class="comp-row" role="row">
+          <div class="what" role="cell"><b>Platform fee</b><span>First 30 days waived.</span></div>
+          <div class="amt" role="cell"><b>$115</b><span>per month</span></div>
+        </div>
+        <div class="comp-row" role="row">
+          <div class="what" role="cell"><b>Onboarding</b><span>One-time onboarding fee.</span></div>
+          <div class="amt" role="cell"><b>$159</b><span>one time</span></div>
+        </div>
+        <div class="comp-row" role="row">
+          <div class="what" role="cell"><b>Company-provided leads</b><span>Split on leads the company provides.</span></div>
+          <div class="amt" role="cell"><b>25%</b><span>company leads</span></div>
+        </div>
       </div>
-      <p class="note">Compensation detail is shared in consultation. Nothing on this page is a guarantee of income or results.</p>
+      <p class="note">*Full terms in independent contractor contract, walked through before you sign — no surprises. Nothing on this page is a guarantee of income or results.</p>
     </div>
   </section>
 
