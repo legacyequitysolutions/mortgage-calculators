@@ -63,4 +63,5 @@ Book a consultation: https://calendar.app.google/4AA1ZqRJ4LdUU5739
 - Equal Housing Opportunity and Equal Opportunity Lending.
 - First step for any service: book a free consultation at https://calendar.app.google/4AA1ZqRJ4LdUU5739 or call (248) 993-1707.
 
-- Client Transaction and Communication Hub: secure client app for transaction milestones, tours, saved/agent-sent homes, executed documents and uploads, guides, referred vendors, and direct agent or private broker/HQ messaging.
+- Agent Hub: public recruiting overview for agents exploring Legacy Solutions Realty at https://legacysolutionshq.com/hub/ — agent workspace access is issued through onboarding and is not public.
+- Client Transaction and Communication Hub: client experience provided through onboarding (coming with agent onboarding; not a public live app) for transaction milestones, next steps, documents, guides, and direct communication.
