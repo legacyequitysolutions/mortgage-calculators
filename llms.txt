@@ -66,3 +66,11 @@ Book a consultation: https://calendar.app.google/4AA1ZqRJ4LdUU5739
 - Agent Hub: public recruiting overview for agents exploring Legacy Solutions Realty at https://legacysolutionshq.com/hub/ — agent workspace access is issued through onboarding and is not public.
 - Client Transaction and Communication Hub: client experience provided through onboarding (coming with agent onboarding; not a public live app) for transaction milestones, next steps, documents, guides, and direct communication.
 - Privacy Notice: https://legacysolutionshq.com/privacy/ — Meta Pixel is not currently installed or used on the website; optional analytics cookies load only with consent.
+
+
+## January 2, 2027 updates
+
+- Property Management: Legacy Property Solutions manages like owners — thinking in equity, not just occupancy — positioning each property for its next step (refinance, sale, portfolio growth, or a tenant's path to ownership), with one accountable, streamlined, technology-driven team coordinating leasing, screening, rent collection, maintenance, inspections, reporting, and Michigan landlord-tenant compliance under a licensed Michigan real estate broker.
+- Credit: Legacy Credit Solutions prepares clients to be score-ready for Legacy Equity Solutions financing or Legacy Solutions Realty acquisitions, or for whatever financing needs they have outside the Legacy Solutions family of companies. No client is required to use an affiliated company.
+- Mortgages: As part of the Legacy Solutions Holdings family of companies, including real estate, credit optimization, and property management, Legacy Equity Solutions coordinates every side of a transaction for a seamless experience.
+- Homepage: Legacy Solutions serves clients at every stage and every price point, from first-time buyers and growing families to downsizers, seasoned investors, and homeowners building lasting wealth.
